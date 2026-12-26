@@ -1,0 +1,87 @@
+name: Ryme
+options:
+  bundleIdPrefix: com.rymewallet
+  deploymentTarget:
+    iOS: "18.0"
+  createIntermediateGroups: true
+  developmentLanguage: en
+settings:
+  base:
+    DEVELOPMENT_TEAM: 35Z6P26CBD
+    CODE_SIGN_STYLE: Automatic
+    SWIFT_VERSION: "6.0"
+    MARKETING_VERSION: "0.2"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_EMIT_LOC_STRINGS: YES
+    LOCALIZATION_PREFERS_STRING_CATALOGS: YES
+packages:
+  WalletCore:
+    path: Packages/WalletCore
+targets:
+  Ryme:
+    type: application
+    platform: iOS
+    sources:
+      - path: Ryme
+      # The one place for the server's address and the fee account. The server reads the same file.
+      - path: server/supabase/functions/_shared/ryme.json
+        buildPhase: resources
+    dependencies:
+      - package: WalletCore
+    postBuildScripts:
+      - name: English words
+        script: /usr/bin/python3 "$SRCROOT/tools/english_strings.py" "$TARGET_BUILD_DIR/$UNLOCALIZED_RESOURCES_FOLDER_PATH"
+        basedOnDependencyAnalysis: false
+    info:
+      path: Ryme/Info.plist
+      properties:
+        CFBundleDisplayName: Ryme
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        ITSAppUsesNonExemptEncryption: false
+        NSFaceIDUsageDescription: Face ID approves sends and swaps, and opens your wallet.
+        NSCameraUsageDescription: The camera scans an address to send to.
+        UIUserInterfaceStyle: Light
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UILaunchScreen: {}
+        # Without it anything that moves by itself stays at 60 frames a second on a 120 Hz phone.
+        CADisableMinimumFrameDurationOnPhone: true
+        UIAppFonts: [Geist-Regular.ttf, Geist-Medium.ttf, Geist-SemiBold.ttf, GeistMono-Regular.ttf, GeistPixel-Square.ttf]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.rymewallet.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.finance
+  RymeTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: RymeTests
+      # The values the book of moves is held to on every side. The server and the Telegram app read the same file.
+      - path: server/tests/fixtures/book-vectors.json
+        buildPhase: resources
+    dependencies:
+      - target: Ryme
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+  RymeUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: RymeUITests
+    dependencies:
+      - target: Ryme
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: true
+schemes:
+  Ryme:
+    build:
+      targets:
+        Ryme: all
+        RymeTests: [test]
+        RymeUITests: [test]
+    test:
+      targets: [RymeTests, RymeUITests]

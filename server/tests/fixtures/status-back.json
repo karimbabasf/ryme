@@ -1,0 +1,77 @@
+{
+ "status": "REFUNDED",
+ "updatedAt": "2026-12-20T05:15:43.000Z",
+ "correlationId": "5221e4e1-e9ae-4d0c-ac6d-e5c5b6255e5c",
+ "swapDetails": {
+  "depositedAmount": "20",
+  "depositedAmountUsd": "0.000015613980",
+  "depositedAmountFormatted": "0.00002",
+  "intentHashes": [
+   "EX7V8a91KKNtbfiKBkcCJQKdvYTSGX9UWqBPhk3D8bPp"
+  ],
+  "nearTxHashes": [
+   "JAWVby2rKKajkaAYUbZhRZe3eWkee46yLtdPQm8WynD1",
+   "k8T5SzijrHjCgLkxYyduohMyF2oboHb5tN9jCymJVR7"
+  ],
+  "amountIn": null,
+  "amountInFormatted": null,
+  "amountInUsd": null,
+  "amountOut": null,
+  "amountOutFormatted": null,
+  "amountOutUsd": null,
+  "slippage": null,
+  "refundedAmount": "20",
+  "refundedAmountFormatted": "0.00002",
+  "refundedAmountUsd": "0.000015636800",
+  "refundReason": "QUOTE_EXPIRED",
+  "refundFee": "0",
+  "withdrawFee": "0",
+  "originChainTxHashes": [],
+  "destinationChainTxHashes": [
+   {
+    "hash": "k8T5SzijrHjCgLkxYyduohMyF2oboHb5tN9jCymJVR7",
+    "explorerUrl": ""
+   }
+  ]
+ },
+ "quoteResponse": {
+  "timestamp": "2026-12-20T04:15:35.735Z",
+  "signature": "ed25519:4EBfhwSRqyE4fCaEY8s2Cscfq7a915uujQuJDmnLrwpa2G2mSAGvq6ootgqeSJabiGudzbykpbfiSNNPzvPcefhg",
+  "quoteRequest": {
+   "dry": false,
+   "swapType": "EXACT_INPUT",
+   "depositMode": "SIMPLE",
+   "slippageTolerance": 0,
+   "originAsset": "nep141:xrp.omft.near",
+   "depositType": "INTENTS",
+   "destinationAsset": "nep141:wrap.near",
+   "amount": "20",
+   "refundTo": "1111111111111111111111111111111111111111111111111111111111111111",
+   "refundType": "INTENTS",
+   "recipient": "1111111111111111111111111111111111111111111111111111111111111111",
+   "recipientType": "INTENTS",
+   "deadline": "2026-12-20T05:15:35.733Z",
+   "appFees": [],
+   "virtualChainRecipient": null,
+   "virtualChainRefundRecipient": null,
+   "referral": "1cs",
+   "confidentiality": "public"
+  },
+  "quote": {
+   "amountIn": "20",
+   "amountInFormatted": "0.00002",
+   "amountInUsd": "0.000015613980",
+   "minAmountIn": "20",
+   "amountOut": "5454864402392947103",
+   "amountOutFormatted": "0.000005454864402392947103",
+   "amountOutUsd": "0.000012982577",
+   "minAmountOut": "5454864402392947103",
+   "timeWhenInactive": "2026-12-23T05:15:35.733Z",
+   "depositAddress": "22884b2201044d871aa3216821935b21d0054b24ecd96e561677bc98e8baf81e",
+   "deadline": "2026-12-23T05:15:35.733Z",
+   "timeEstimate": 12,
+   "refundFee": "0",
+   "withdrawFee": "0"
+  }
+ }
+}

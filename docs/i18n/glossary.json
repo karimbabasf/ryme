@@ -1,0 +1,3720 @@
+{
+  "ru": {
+    "seed phrase": {
+      "use": "сид-фраза",
+      "source": "common usage",
+      "note": "MetaMask: \"Секретная фраза для восстановления\" (brand); Rainbow: \"Секретная фраза\"."
+    },
+    "wallet": {
+      "use": "Кошелек",
+      "source": "MetaMask, Rainbow",
+      "note": "BlueWallet: \"Кошелёк\"."
+    },
+    "balance": {
+      "use": "Баланс",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "Отправить",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "receive": {
+      "use": "Получить",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "Обменять",
+      "source": "MetaMask, Rainbow"
+    },
+    "swapped": {
+      "use": "Обмен выполнен",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Обменянные\"."
+    },
+    "sent": {
+      "use": "Отправлено",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "received": {
+      "use": "Получено",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "deposit": {
+      "use": "Пополнить",
+      "source": "common usage",
+      "note": "MetaMask: \"Внести депозит\"; Rainbow: \"Депозит\". Top-up verb reads better for a simple wallet."
+    },
+    "withdraw": {
+      "use": "Вывести",
+      "source": "Rainbow",
+      "note": "MetaMask: \"Вывести средства\"."
+    },
+    "network": {
+      "use": "Сеть",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "Адрес",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "fee": {
+      "use": "Комиссия",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "Сетевая комиссия",
+      "source": "Rainbow, BlueWallet, Telegram",
+      "note": "MetaMask: \"Комиссия сети\"."
+    },
+    "minimum you get": {
+      "use": "Минимум к получению",
+      "source": "MetaMask, Rainbow (adapted)",
+      "note": "MetaMask: \"Полученный минимум\"; Rainbow: \"Минимальная получаемая\". Both read badly."
+    },
+    "slippage": {
+      "use": "Проскальзывание",
+      "source": "MetaMask",
+      "note": "Rainbow's \"Следопытство\" is a mistranslation."
+    },
+    "price impact": {
+      "use": "Влияние на цену",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "Одобрить",
+      "source": "MetaMask",
+      "note": "Rainbow uses \"Подтвердить\", which collides with confirm."
+    },
+    "confirm": {
+      "use": "Подтвердить",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Пароль",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "backup": {
+      "use": "Резервная копия",
+      "source": "MetaMask (from \"Создать резервную копию\")"
+    },
+    "back up": {
+      "use": "Создать резервную копию",
+      "source": "MetaMask, Rainbow (minus \"сейчас\")"
+    },
+    "log out": {
+      "use": "Выйти",
+      "source": "Rainbow"
+    },
+    "lock": {
+      "use": "Заблокировать",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Разблокировать",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Активность",
+      "source": "Rainbow",
+      "note": "MetaMask: \"Деятельность\" (awkward). Many ru wallets say \"История\"."
+    },
+    "pending": {
+      "use": "В ожидании",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"Ожидающий\"."
+    },
+    "confirmed": {
+      "use": "Подтверждено",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Не удалось",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Неудачно\"."
+    },
+    "refunded / came back": {
+      "use": "Возвращено",
+      "source": "MetaMask (from \"Вам был оформлен возврат\")"
+    },
+    "points": {
+      "use": "Баллы",
+      "source": "MetaMask (from \"Прим. баллов\")"
+    },
+    "claim": {
+      "use": "Получить",
+      "source": "Rainbow",
+      "note": "Same word as receive; fine in context."
+    },
+    "earn": {
+      "use": "Заработать",
+      "source": "MetaMask (from \"Зарабатывайте\")"
+    },
+    "task": {
+      "use": "Задание",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Агент",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Чат",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Монета",
+      "source": "BlueWallet (plural \"Монеты\")"
+    },
+    "token": {
+      "use": "Токен",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "Макс.",
+      "source": "Rainbow",
+      "note": "MetaMask: \"Максимум\"; BlueWallet: \"МАКС\"."
+    },
+    "copy": {
+      "use": "Копировать",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "share": {
+      "use": "Поделиться",
+      "source": "Rainbow, Telegram"
+    },
+    "scan QR code": {
+      "use": "Сканировать QR-код",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "Комментарий",
+      "source": "common usage (Telegram Wallet calls the field \"comment\")",
+      "note": "MetaMask: \"заметка\"; BlueWallet: \"Примечание\"."
+    },
+    "gas": {
+      "use": "Газ",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "Настройки",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Условия использования",
+      "source": "MetaMask"
+    },
+    "Try again": {
+      "use": "Повторить попытку",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Попробуйте еще раз\"; BlueWallet: \"Попробовать ещё раз\"."
+    },
+    "Not now": {
+      "use": "Не сейчас",
+      "source": "MetaMask, Rainbow"
+    },
+    "Done": {
+      "use": "Готово",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Cancel": {
+      "use": "Отмена",
+      "source": "MetaMask, BlueWallet, Telegram",
+      "note": "Rainbow: \"Отменить\"."
+    },
+    "Continue": {
+      "use": "Продолжить",
+      "source": "MetaMask, Rainbow"
+    },
+    "Back": {
+      "use": "Назад",
+      "source": "MetaMask, Rainbow"
+    }
+  },
+  "uk": {
+    "seed phrase": {
+      "use": "сід-фраза",
+      "source": "common usage",
+      "note": "No MetaMask uk string for it."
+    },
+    "wallet": {
+      "use": "Гаманець",
+      "source": "BlueWallet"
+    },
+    "balance": {
+      "use": "Баланс",
+      "source": "MetaMask"
+    },
+    "send": {
+      "use": "Надіслати",
+      "source": "MetaMask, BlueWallet"
+    },
+    "receive": {
+      "use": "Отримати",
+      "source": "BlueWallet"
+    },
+    "swap": {
+      "use": "Обміняти",
+      "source": "common usage"
+    },
+    "swapped": {
+      "use": "Обміняно",
+      "source": "common usage"
+    },
+    "sent": {
+      "use": "Надіслано",
+      "source": "BlueWallet"
+    },
+    "received": {
+      "use": "Отримано",
+      "source": "BlueWallet"
+    },
+    "deposit": {
+      "use": "Поповнити",
+      "source": "common usage"
+    },
+    "withdraw": {
+      "use": "Вивести",
+      "source": "common usage"
+    },
+    "network": {
+      "use": "Мережа",
+      "source": "BlueWallet"
+    },
+    "address": {
+      "use": "Адреса",
+      "source": "BlueWallet"
+    },
+    "fee": {
+      "use": "Комісія",
+      "source": "BlueWallet"
+    },
+    "network fee": {
+      "use": "Комісія мережі",
+      "source": "BlueWallet, Telegram"
+    },
+    "minimum you get": {
+      "use": "Мінімум до отримання",
+      "source": "common usage"
+    },
+    "slippage": {
+      "use": "Прослизання",
+      "source": "common usage"
+    },
+    "price impact": {
+      "use": "Вплив на ціну",
+      "source": "common usage"
+    },
+    "approve": {
+      "use": "Схвалити",
+      "source": "common usage"
+    },
+    "confirm": {
+      "use": "Підтвердити",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Пароль",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "backup": {
+      "use": "Резервна копія",
+      "source": "MetaMask (from \"Створити резервну копію зараз\")"
+    },
+    "back up": {
+      "use": "Створити резервну копію",
+      "source": "MetaMask (minus \"зараз\")"
+    },
+    "log out": {
+      "use": "Вийти",
+      "source": "MetaMask (uk uses it for lock)"
+    },
+    "lock": {
+      "use": "Заблокувати",
+      "source": "common usage",
+      "note": "MetaMask uk says \"Вийти\" for lock; keep that for log out."
+    },
+    "unlock": {
+      "use": "Розблокувати",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Активність",
+      "source": "common usage"
+    },
+    "pending": {
+      "use": "Очікування",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"очікує\"."
+    },
+    "confirmed": {
+      "use": "Підтверджено",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Помилка",
+      "source": "MetaMask"
+    },
+    "refunded / came back": {
+      "use": "Повернено",
+      "source": "common usage"
+    },
+    "points": {
+      "use": "Бали",
+      "source": "common usage"
+    },
+    "claim": {
+      "use": "Отримати",
+      "source": "common usage"
+    },
+    "earn": {
+      "use": "Заробити",
+      "source": "common usage"
+    },
+    "task": {
+      "use": "Завдання",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Агент",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Чат",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Монета",
+      "source": "BlueWallet (plural \"Монети\")"
+    },
+    "token": {
+      "use": "Токен",
+      "source": "MetaMask"
+    },
+    "max": {
+      "use": "Макс.",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"Максимум\"."
+    },
+    "copy": {
+      "use": "Копіювати",
+      "source": "BlueWallet"
+    },
+    "share": {
+      "use": "Поділитися",
+      "source": "Telegram"
+    },
+    "scan QR code": {
+      "use": "Сканувати QR-код",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "Коментар",
+      "source": "common usage (Telegram Wallet calls it \"comment\")",
+      "note": "BlueWallet: \"Примітка\"; MetaMask: \"нотатка\"."
+    },
+    "gas": {
+      "use": "Газ",
+      "source": "common usage"
+    },
+    "Settings": {
+      "use": "Налаштування",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Умови використання",
+      "source": "MetaMask"
+    },
+    "Try again": {
+      "use": "Спробуйте ще раз",
+      "source": "BlueWallet"
+    },
+    "Not now": {
+      "use": "Не зараз",
+      "source": "common usage"
+    },
+    "Done": {
+      "use": "Готово",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Cancel": {
+      "use": "Скасувати",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Continue": {
+      "use": "Продовжити",
+      "source": "common usage"
+    },
+    "Back": {
+      "use": "Назад",
+      "source": "MetaMask"
+    }
+  },
+  "zh-Hans": {
+    "seed phrase": {
+      "use": "助记词",
+      "source": "MetaMask (from \"私钥助记词\")",
+      "note": "Universal in Chinese wallets. Rainbow: \"秘密短语\"."
+    },
+    "wallet": {
+      "use": "钱包",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "余额",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "发送",
+      "source": "MetaMask, Rainbow, BlueWallet",
+      "note": "Many Chinese wallets say \"转账\"."
+    },
+    "receive": {
+      "use": "收款",
+      "source": "MetaMask",
+      "note": "Rainbow, BlueWallet: \"接收\". 收款 is the norm in Chinese wallets."
+    },
+    "swap": {
+      "use": "兑换",
+      "source": "MetaMask",
+      "note": "Rainbow: \"交换\"."
+    },
+    "swapped": {
+      "use": "已兑换",
+      "source": "MetaMask",
+      "note": "Rainbow: \"已交换\"."
+    },
+    "sent": {
+      "use": "已发送",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "received": {
+      "use": "已收到",
+      "source": "MetaMask, Rainbow",
+      "note": "BlueWallet: \"已接收\"."
+    },
+    "deposit": {
+      "use": "充值",
+      "source": "common usage",
+      "note": "MetaMask: \"保证金\" (perps margin); Rainbow: \"存款\"."
+    },
+    "withdraw": {
+      "use": "提现",
+      "source": "common usage",
+      "note": "MetaMask: \"提取\"; Rainbow: \"提款\"."
+    },
+    "network": {
+      "use": "网络",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "地址",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "fee": {
+      "use": "手续费",
+      "source": "common usage",
+      "note": "Rainbow: \"费用\"; BlueWallet: \"矿工费\"."
+    },
+    "network fee": {
+      "use": "网络费",
+      "source": "MetaMask",
+      "note": "Rainbow: \"网络费用\"; BlueWallet: \"矿工费\"."
+    },
+    "minimum you get": {
+      "use": "最低收款金额",
+      "source": "MetaMask",
+      "note": "Rainbow: \"最低接收金额\"."
+    },
+    "slippage": {
+      "use": "滑点",
+      "source": "MetaMask, Rainbow"
+    },
+    "price impact": {
+      "use": "价格影响",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "批准",
+      "source": "MetaMask, Rainbow",
+      "note": "DeFi apps often say \"授权\" for token approvals."
+    },
+    "confirm": {
+      "use": "确认",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Face ID": {
+      "use": "面容 ID",
+      "source": "Apple (support.apple.com/zh-cn/108411)",
+      "note": "Apple China localizes the name; zh-Hant and other locales keep \"Face ID\"."
+    },
+    "password": {
+      "use": "密码",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "备份",
+      "source": "MetaMask"
+    },
+    "back up": {
+      "use": "备份",
+      "source": "MetaMask (from \"立即备份\")"
+    },
+    "log out": {
+      "use": "退出登录",
+      "source": "common usage",
+      "note": "Rainbow: \"登出\"."
+    },
+    "lock": {
+      "use": "锁定",
+      "source": "common usage",
+      "note": "MetaMask zh_CN uses \"注销\" (log out) for lock."
+    },
+    "unlock": {
+      "use": "解锁",
+      "source": "BlueWallet",
+      "note": "MetaMask zh_CN uses \"登录\"."
+    },
+    "activity": {
+      "use": "活动",
+      "source": "MetaMask, Rainbow"
+    },
+    "pending": {
+      "use": "待处理",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "confirmed": {
+      "use": "已确认",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "失败",
+      "source": "MetaMask, Rainbow"
+    },
+    "refunded / came back": {
+      "use": "已退款",
+      "source": "MetaMask (from \"已为您退款\")"
+    },
+    "points": {
+      "use": "积分",
+      "source": "MetaMask (from \"预计积分\")"
+    },
+    "claim": {
+      "use": "领取",
+      "source": "Rainbow"
+    },
+    "earn": {
+      "use": "赚取",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "任务",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "智能体",
+      "source": "common usage",
+      "note": "Literal \"代理\" reads as proxy."
+    },
+    "chat": {
+      "use": "聊天",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "币",
+      "source": "BlueWallet"
+    },
+    "token": {
+      "use": "代币",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "最大",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "copy": {
+      "use": "复制",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "share": {
+      "use": "分享",
+      "source": "Rainbow"
+    },
+    "scan QR code": {
+      "use": "扫描二维码",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "备注",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"备忘录\"."
+    },
+    "gas": {
+      "use": "Gas 费",
+      "source": "common usage",
+      "note": "MetaMask: \"燃料\"."
+    },
+    "Settings": {
+      "use": "设置",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Terms": {
+      "use": "使用条款",
+      "source": "MetaMask, Rainbow"
+    },
+    "Try again": {
+      "use": "重试",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"请重试\"; Rainbow: \"再试一次\"."
+    },
+    "Not now": {
+      "use": "以后再说",
+      "source": "common usage",
+      "note": "MetaMask: \"暂时不\"; Rainbow: \"现在不\" (both stiff)."
+    },
+    "Done": {
+      "use": "完成",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Cancel": {
+      "use": "取消",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Continue": {
+      "use": "继续",
+      "source": "MetaMask, Rainbow"
+    },
+    "Back": {
+      "use": "返回",
+      "source": "MetaMask, Rainbow"
+    }
+  },
+  "zh-Hant": {
+    "seed phrase": {
+      "use": "助記詞",
+      "source": "common usage",
+      "note": "Traditional form of the zh-Hans term."
+    },
+    "wallet": {
+      "use": "錢包",
+      "source": "BlueWallet"
+    },
+    "balance": {
+      "use": "餘額",
+      "source": "MetaMask"
+    },
+    "send": {
+      "use": "發送",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"傳送\"."
+    },
+    "receive": {
+      "use": "收款",
+      "source": "BlueWallet",
+      "note": "MetaMask zh_TW: \"接收\"."
+    },
+    "swap": {
+      "use": "兌換",
+      "source": "common usage"
+    },
+    "swapped": {
+      "use": "已兌換",
+      "source": "common usage"
+    },
+    "sent": {
+      "use": "已發送",
+      "source": "MetaMask (from \"發送\")",
+      "note": "BlueWallet: \"已傳送\"."
+    },
+    "received": {
+      "use": "已收到",
+      "source": "BlueWallet"
+    },
+    "deposit": {
+      "use": "儲值",
+      "source": "common usage",
+      "note": "Taiwan exchanges vary (入金, 存入)."
+    },
+    "withdraw": {
+      "use": "提領",
+      "source": "common usage",
+      "note": "Taiwan exchanges vary (出金, 提現)."
+    },
+    "network": {
+      "use": "網路",
+      "source": "BlueWallet"
+    },
+    "address": {
+      "use": "地址",
+      "source": "BlueWallet"
+    },
+    "fee": {
+      "use": "手續費",
+      "source": "BlueWallet"
+    },
+    "network fee": {
+      "use": "網路手續費",
+      "source": "BlueWallet"
+    },
+    "minimum you get": {
+      "use": "最少可收到",
+      "source": "common usage"
+    },
+    "slippage": {
+      "use": "滑價",
+      "source": "common usage"
+    },
+    "price impact": {
+      "use": "價格影響",
+      "source": "common usage"
+    },
+    "approve": {
+      "use": "批准",
+      "source": "MetaMask"
+    },
+    "confirm": {
+      "use": "確認",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/zh-tw/108411)"
+    },
+    "password": {
+      "use": "密碼",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "備份",
+      "source": "MetaMask (from \"現在備份\")"
+    },
+    "back up": {
+      "use": "備份",
+      "source": "MetaMask (from \"現在備份\")"
+    },
+    "log out": {
+      "use": "登出",
+      "source": "common usage"
+    },
+    "lock": {
+      "use": "鎖定",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "解鎖",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "交易紀錄",
+      "source": "MetaMask"
+    },
+    "pending": {
+      "use": "等待處理",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"等待中\"."
+    },
+    "confirmed": {
+      "use": "已確認",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "失敗",
+      "source": "MetaMask (from \"交易失敗\")"
+    },
+    "refunded / came back": {
+      "use": "已退款",
+      "source": "common usage"
+    },
+    "points": {
+      "use": "點數",
+      "source": "common usage"
+    },
+    "claim": {
+      "use": "領取",
+      "source": "common usage"
+    },
+    "earn": {
+      "use": "賺取",
+      "source": "common usage"
+    },
+    "task": {
+      "use": "任務",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "AI 代理",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "聊天",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "幣",
+      "source": "BlueWallet"
+    },
+    "token": {
+      "use": "代幣",
+      "source": "common usage",
+      "note": "MetaMask zh_TW: \"代碼\" (means code; wrong)."
+    },
+    "max": {
+      "use": "最大",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"最大值\"."
+    },
+    "copy": {
+      "use": "複製",
+      "source": "BlueWallet"
+    },
+    "share": {
+      "use": "分享",
+      "source": "common usage"
+    },
+    "scan QR code": {
+      "use": "掃描 QR Code",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"掃描二維碼\"."
+    },
+    "memo / comment": {
+      "use": "備註",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"訊息\"."
+    },
+    "gas": {
+      "use": "Gas 費",
+      "source": "common usage"
+    },
+    "Settings": {
+      "use": "設定",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Terms": {
+      "use": "使用條款",
+      "source": "MetaMask"
+    },
+    "Try again": {
+      "use": "再試一次",
+      "source": "BlueWallet"
+    },
+    "Not now": {
+      "use": "以後再說",
+      "source": "common usage"
+    },
+    "Done": {
+      "use": "完成",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Cancel": {
+      "use": "取消",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Continue": {
+      "use": "繼續",
+      "source": "MetaMask"
+    },
+    "Back": {
+      "use": "返回",
+      "source": "common usage",
+      "note": "MetaMask zh_TW: \"上一頁\"."
+    }
+  },
+  "es": {
+    "seed phrase": {
+      "use": "frase semilla",
+      "source": "common usage",
+      "note": "MetaMask: \"Frase secreta de recuperación\" (brand); Rainbow: \"Frase Secreta\"."
+    },
+    "wallet": {
+      "use": "Billetera",
+      "source": "MetaMask",
+      "note": "Rainbow, BlueWallet: \"Cartera\". Billetera is Latin American usage; Spain says cartera."
+    },
+    "balance": {
+      "use": "Saldo",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "Enviar",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "receive": {
+      "use": "Recibir",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "Intercambiar",
+      "source": "Rainbow",
+      "note": "MetaMask: \"Canjear\"."
+    },
+    "swapped": {
+      "use": "Intercambiado",
+      "source": "Rainbow",
+      "note": "MetaMask: \"Canjeado\"."
+    },
+    "sent": {
+      "use": "Enviado",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "received": {
+      "use": "Recibido",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "deposit": {
+      "use": "Depositar",
+      "source": "MetaMask (from \"Depósito\")"
+    },
+    "withdraw": {
+      "use": "Retirar",
+      "source": "MetaMask, Rainbow"
+    },
+    "network": {
+      "use": "Red",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "Dirección",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "fee": {
+      "use": "Tarifa",
+      "source": "Rainbow",
+      "note": "BlueWallet: \"Comisión\"."
+    },
+    "network fee": {
+      "use": "Tarifa de red",
+      "source": "MetaMask, Rainbow, Telegram",
+      "note": "BlueWallet: \"Comisión de red\"."
+    },
+    "minimum you get": {
+      "use": "Mínimo recibido",
+      "source": "MetaMask, Rainbow"
+    },
+    "slippage": {
+      "use": "Deslizamiento",
+      "source": "MetaMask, Rainbow"
+    },
+    "price impact": {
+      "use": "Impacto sobre el precio",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "Aprobar",
+      "source": "MetaMask, Rainbow"
+    },
+    "confirm": {
+      "use": "Confirmar",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Contraseña",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "backup": {
+      "use": "Copia de seguridad",
+      "source": "MetaMask (from \"Realizar una copia de seguridad ahora\")",
+      "note": "MetaMask also: \"Respaldo\"."
+    },
+    "back up": {
+      "use": "Hacer copia de seguridad",
+      "source": "MetaMask, Rainbow (adapted)"
+    },
+    "log out": {
+      "use": "Cerrar sesión",
+      "source": "Rainbow, Telegram"
+    },
+    "lock": {
+      "use": "Bloquear",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Desbloquear",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Actividad",
+      "source": "MetaMask, Rainbow"
+    },
+    "pending": {
+      "use": "Pendiente",
+      "source": "MetaMask, Rainbow",
+      "note": "BlueWallet: \"En espera\"."
+    },
+    "confirmed": {
+      "use": "Confirmado",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Fallida",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Fallado\"."
+    },
+    "refunded / came back": {
+      "use": "Reembolsado",
+      "source": "MetaMask (from \"Recibiste un reembolso\")"
+    },
+    "points": {
+      "use": "Puntos",
+      "source": "MetaMask (from \"Puntos estimados\")"
+    },
+    "claim": {
+      "use": "Reclamar",
+      "source": "Rainbow"
+    },
+    "earn": {
+      "use": "Ganar",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "Tarea",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Agente",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Chat",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Moneda",
+      "source": "BlueWallet (plural \"Monedas\")"
+    },
+    "token": {
+      "use": "Token",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "Máx.",
+      "source": "MetaMask, Rainbow",
+      "note": "BlueWallet: \"Máx\"."
+    },
+    "copy": {
+      "use": "Copiar",
+      "source": "Rainbow, BlueWallet, Telegram",
+      "note": "MetaMask: \"Copie\"."
+    },
+    "share": {
+      "use": "Compartir",
+      "source": "Rainbow, Telegram"
+    },
+    "scan QR code": {
+      "use": "Escanear código QR",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "Comentario",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"nota\"."
+    },
+    "gas": {
+      "use": "Gas",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "Ajustes",
+      "source": "BlueWallet, Telegram",
+      "note": "MetaMask: \"Configuración\"; Rainbow: \"Configuraciones\". Apple Spanish also says Ajustes."
+    },
+    "Terms": {
+      "use": "Términos de uso",
+      "source": "MetaMask, Rainbow",
+      "note": "Telegram: \"Términos de servicio\"."
+    },
+    "Try again": {
+      "use": "Inténtalo de nuevo",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Intentar de nuevo\"; BlueWallet: \"Inténtalo otra vez\"."
+    },
+    "Not now": {
+      "use": "Ahora no",
+      "source": "MetaMask, Rainbow"
+    },
+    "Done": {
+      "use": "Listo",
+      "source": "Rainbow, Telegram",
+      "note": "MetaMask: \"Hecho\"; BlueWallet: \"Completado\"."
+    },
+    "Cancel": {
+      "use": "Cancelar",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Continue": {
+      "use": "Continuar",
+      "source": "MetaMask, Rainbow, Telegram"
+    },
+    "Back": {
+      "use": "Atrás",
+      "source": "Rainbow, Telegram",
+      "note": "MetaMask: \"Volver\"."
+    }
+  },
+  "pt-BR": {
+    "seed phrase": {
+      "use": "frase semente",
+      "source": "common usage",
+      "note": "MetaMask: \"Frase de Recuperação Secreta\" (brand); Rainbow: \"Frase Secreta\"."
+    },
+    "wallet": {
+      "use": "Carteira",
+      "source": "Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "Saldo",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "Enviar",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "receive": {
+      "use": "Receber",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "Trocar",
+      "source": "MetaMask, Rainbow"
+    },
+    "swapped": {
+      "use": "Troca concluída",
+      "source": "Rainbow"
+    },
+    "sent": {
+      "use": "Enviado",
+      "source": "Rainbow, BlueWallet"
+    },
+    "received": {
+      "use": "Recebido",
+      "source": "Rainbow, BlueWallet"
+    },
+    "deposit": {
+      "use": "Depositar",
+      "source": "common usage",
+      "note": "Rainbow: \"Depósito\"."
+    },
+    "withdraw": {
+      "use": "Sacar",
+      "source": "common usage",
+      "note": "Rainbow: \"Retirar\". Brazilian finance apps say Sacar."
+    },
+    "network": {
+      "use": "Rede",
+      "source": "Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "Endereço",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "fee": {
+      "use": "Taxa",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "Taxa de rede",
+      "source": "BlueWallet",
+      "note": "Rainbow: \"Taxa da Rede\"; Telegram: \"Taxa da rede\"."
+    },
+    "minimum you get": {
+      "use": "Valor mínimo recebido",
+      "source": "Rainbow"
+    },
+    "slippage": {
+      "use": "Slippage",
+      "source": "Rainbow"
+    },
+    "price impact": {
+      "use": "Impacto no preço",
+      "source": "common usage"
+    },
+    "approve": {
+      "use": "Aprovar",
+      "source": "MetaMask, Rainbow"
+    },
+    "confirm": {
+      "use": "Confirmar",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Senha",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "backup": {
+      "use": "Backup",
+      "source": "MetaMask (from \"Fazer backup agora\")"
+    },
+    "back up": {
+      "use": "Fazer backup",
+      "source": "MetaMask, Rainbow (minus \"agora\")"
+    },
+    "log out": {
+      "use": "Sair",
+      "source": "Rainbow, Telegram"
+    },
+    "lock": {
+      "use": "Bloquear",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Desbloquear",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Atividade",
+      "source": "MetaMask, Rainbow"
+    },
+    "pending": {
+      "use": "Pendente",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "confirmed": {
+      "use": "Confirmado",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Falhou",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Falha\"."
+    },
+    "refunded / came back": {
+      "use": "Reembolsado",
+      "source": "common usage"
+    },
+    "points": {
+      "use": "Pontos",
+      "source": "common usage"
+    },
+    "claim": {
+      "use": "Resgatar",
+      "source": "common usage",
+      "note": "Rainbow: \"Reivindicar\" (literal)."
+    },
+    "earn": {
+      "use": "Ganhar",
+      "source": "common usage"
+    },
+    "task": {
+      "use": "Tarefa",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Agente",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Chat",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Moeda",
+      "source": "BlueWallet (plural \"Moedas\")"
+    },
+    "token": {
+      "use": "Token",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "Máx.",
+      "source": "BlueWallet",
+      "note": "MetaMask, Rainbow: \"Máx\"."
+    },
+    "copy": {
+      "use": "Copiar",
+      "source": "Rainbow, BlueWallet, Telegram"
+    },
+    "share": {
+      "use": "Compartilhar",
+      "source": "Rainbow, Telegram"
+    },
+    "scan QR code": {
+      "use": "Escanear QR code",
+      "source": "MetaMask (from \"Escaneie o QR code\")",
+      "note": "BlueWallet: \"Leia o código QR\"."
+    },
+    "memo / comment": {
+      "use": "Comentário",
+      "source": "common usage",
+      "note": "BlueWallet, MetaMask: \"Nota\"."
+    },
+    "gas": {
+      "use": "Gás",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "Configurações",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Termos de Uso",
+      "source": "MetaMask, Rainbow"
+    },
+    "Try again": {
+      "use": "Tentar novamente",
+      "source": "Rainbow",
+      "note": "BlueWallet: \"Tente novamente\"."
+    },
+    "Not now": {
+      "use": "Agora não",
+      "source": "Rainbow"
+    },
+    "Done": {
+      "use": "Concluído",
+      "source": "MetaMask, Rainbow",
+      "note": "Telegram: \"Pronto\"."
+    },
+    "Cancel": {
+      "use": "Cancelar",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Continue": {
+      "use": "Continuar",
+      "source": "MetaMask, Rainbow, Telegram"
+    },
+    "Back": {
+      "use": "Voltar",
+      "source": "MetaMask, Rainbow, Telegram"
+    }
+  },
+  "fr": {
+    "seed phrase": {
+      "use": "phrase de récupération",
+      "source": "common usage",
+      "note": "MetaMask: \"Phrase secrète de récupération\" (brand); Rainbow: \"Phrase secrète\"."
+    },
+    "wallet": {
+      "use": "Portefeuille",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "Solde",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "Envoyer",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "receive": {
+      "use": "Recevoir",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "Échanger",
+      "source": "Rainbow",
+      "note": "MetaMask keeps \"Swap\"."
+    },
+    "swapped": {
+      "use": "Échangé",
+      "source": "MetaMask, Rainbow"
+    },
+    "sent": {
+      "use": "Envoyé",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "received": {
+      "use": "Reçu",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "deposit": {
+      "use": "Déposer",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Dépôt\"."
+    },
+    "withdraw": {
+      "use": "Retirer",
+      "source": "MetaMask, Rainbow"
+    },
+    "network": {
+      "use": "Réseau",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "Adresse",
+      "source": "Rainbow"
+    },
+    "fee": {
+      "use": "Frais",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "Frais de réseau",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "minimum you get": {
+      "use": "Minimum reçu",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Montant minimum reçu\"."
+    },
+    "slippage": {
+      "use": "Glissement",
+      "source": "Rainbow",
+      "note": "MetaMask: \"Effet de glissement\"."
+    },
+    "price impact": {
+      "use": "Impact sur les prix",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "Approuver",
+      "source": "MetaMask, Rainbow"
+    },
+    "confirm": {
+      "use": "Confirmer",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Mot de passe",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "Sauvegarde",
+      "source": "MetaMask (noun of \"Sauvegarder\")"
+    },
+    "back up": {
+      "use": "Sauvegarder",
+      "source": "MetaMask"
+    },
+    "log out": {
+      "use": "Se déconnecter",
+      "source": "Rainbow"
+    },
+    "lock": {
+      "use": "Verrouiller",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Déverrouiller",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Activité",
+      "source": "MetaMask, Rainbow"
+    },
+    "pending": {
+      "use": "En attente",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "confirmed": {
+      "use": "Confirmé",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Échec",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Échoué\"."
+    },
+    "refunded / came back": {
+      "use": "Remboursé",
+      "source": "MetaMask (from \"Vous avez été remboursé\")"
+    },
+    "points": {
+      "use": "Points",
+      "source": "MetaMask (from \"Points estimés\")"
+    },
+    "claim": {
+      "use": "Récupérer",
+      "source": "common usage",
+      "note": "Rainbow: \"Réclamer\" (reads as complain)."
+    },
+    "earn": {
+      "use": "Gagner",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "Tâche",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Agent",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Chat",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Crypto",
+      "source": "common usage",
+      "note": "BlueWallet: \"Pièces\" (literal, rarely used for crypto)."
+    },
+    "token": {
+      "use": "Jeton",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "Max",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"Maximum\"."
+    },
+    "copy": {
+      "use": "Copier",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "share": {
+      "use": "Partager",
+      "source": "Rainbow, Telegram"
+    },
+    "scan QR code": {
+      "use": "Scanner le code QR",
+      "source": "BlueWallet, MetaMask (infinitive)",
+      "note": "MetaMask: \"Scannez le code QR\"."
+    },
+    "memo / comment": {
+      "use": "Mémo",
+      "source": "MetaMask, BlueWallet"
+    },
+    "gas": {
+      "use": "Gas",
+      "source": "common usage",
+      "note": "MetaMask: \"Carburant\". French crypto users say \"frais de gas\"."
+    },
+    "Settings": {
+      "use": "Paramètres",
+      "source": "MetaMask, Rainbow, Telegram",
+      "note": "BlueWallet: \"Réglages\"."
+    },
+    "Terms": {
+      "use": "Conditions d’utilisation",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Conditions d'utilisation\"."
+    },
+    "Try again": {
+      "use": "Réessayer",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Not now": {
+      "use": "Pas maintenant",
+      "source": "MetaMask, Rainbow"
+    },
+    "Done": {
+      "use": "Terminé",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Cancel": {
+      "use": "Annuler",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Continue": {
+      "use": "Continuer",
+      "source": "MetaMask, Rainbow"
+    },
+    "Back": {
+      "use": "Retour",
+      "source": "MetaMask, Rainbow"
+    }
+  },
+  "de": {
+    "seed phrase": {
+      "use": "Seed-Phrase",
+      "source": "common usage",
+      "note": "MetaMask: \"Geheime Wiederherstellungsphrase\" (brand)."
+    },
+    "wallet": {
+      "use": "Wallet",
+      "source": "MetaMask, BlueWallet"
+    },
+    "balance": {
+      "use": "Kontostand",
+      "source": "MetaMask"
+    },
+    "send": {
+      "use": "Senden",
+      "source": "MetaMask, BlueWallet"
+    },
+    "receive": {
+      "use": "Empfangen",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"Erhalten\"."
+    },
+    "swap": {
+      "use": "Swap",
+      "source": "MetaMask",
+      "note": "German crypto apps also use \"Tauschen\"."
+    },
+    "swapped": {
+      "use": "Geswappt",
+      "source": "MetaMask"
+    },
+    "sent": {
+      "use": "Gesendet",
+      "source": "MetaMask, BlueWallet"
+    },
+    "received": {
+      "use": "Empfangen",
+      "source": "MetaMask, BlueWallet"
+    },
+    "deposit": {
+      "use": "Einzahlen",
+      "source": "MetaMask (from \"Einzahlung\")"
+    },
+    "withdraw": {
+      "use": "Auszahlen",
+      "source": "MetaMask"
+    },
+    "network": {
+      "use": "Netzwerk",
+      "source": "MetaMask, BlueWallet"
+    },
+    "address": {
+      "use": "Adresse",
+      "source": "MetaMask, BlueWallet"
+    },
+    "fee": {
+      "use": "Gebühr",
+      "source": "BlueWallet"
+    },
+    "network fee": {
+      "use": "Netzwerkgebühr",
+      "source": "BlueWallet, Telegram",
+      "note": "MetaMask: \"Netzwerk-Gebühr\"."
+    },
+    "minimum you get": {
+      "use": "Mindestbetrag",
+      "source": "common usage",
+      "note": "MetaMask: \"Empfangenes Minimum\"."
+    },
+    "slippage": {
+      "use": "Slippage",
+      "source": "MetaMask"
+    },
+    "price impact": {
+      "use": "Preiseinfluss",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "Genehmigen",
+      "source": "MetaMask"
+    },
+    "confirm": {
+      "use": "Bestätigen",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Passwort",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "backup": {
+      "use": "Backup",
+      "source": "common usage",
+      "note": "MetaMask: \"Datensicherung\"."
+    },
+    "back up": {
+      "use": "Sichern",
+      "source": "MetaMask (from \"Jetzt sichern\")"
+    },
+    "log out": {
+      "use": "Abmelden",
+      "source": "Telegram"
+    },
+    "lock": {
+      "use": "Sperren",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Entsperren",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Aktivität",
+      "source": "MetaMask"
+    },
+    "pending": {
+      "use": "Ausstehend",
+      "source": "MetaMask, BlueWallet"
+    },
+    "confirmed": {
+      "use": "Bestätigt",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Fehlgeschlagen",
+      "source": "MetaMask"
+    },
+    "refunded / came back": {
+      "use": "Erstattet",
+      "source": "MetaMask (from \"Sie haben eine Rückerstattung erhalten\")"
+    },
+    "points": {
+      "use": "Punkte",
+      "source": "MetaMask (from \"Geschätzte Punkte\")"
+    },
+    "claim": {
+      "use": "Abholen",
+      "source": "common usage"
+    },
+    "earn": {
+      "use": "Verdienen",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "Aufgabe",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Agent",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Chat",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Coin",
+      "source": "common usage",
+      "note": "BlueWallet: \"Münzen\" (literal)."
+    },
+    "token": {
+      "use": "Token",
+      "source": "MetaMask"
+    },
+    "max": {
+      "use": "Max",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"MAX\"."
+    },
+    "copy": {
+      "use": "Kopieren",
+      "source": "MetaMask, BlueWallet"
+    },
+    "share": {
+      "use": "Teilen",
+      "source": "Telegram"
+    },
+    "scan QR code": {
+      "use": "QR-Code scannen",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"QR Code scannen\"."
+    },
+    "memo / comment": {
+      "use": "Kommentar",
+      "source": "common usage (Telegram Wallet calls it \"comment\")",
+      "note": "MetaMask, BlueWallet: \"Notiz\"."
+    },
+    "gas": {
+      "use": "Gas",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "Einstellungen",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Nutzungsbedingungen",
+      "source": "MetaMask, Telegram"
+    },
+    "Try again": {
+      "use": "Erneut versuchen",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"Nochmal versuchen\"."
+    },
+    "Not now": {
+      "use": "Nicht jetzt",
+      "source": "MetaMask"
+    },
+    "Done": {
+      "use": "Fertig",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Cancel": {
+      "use": "Abbrechen",
+      "source": "BlueWallet, Telegram",
+      "note": "MetaMask: \"Stornieren\"."
+    },
+    "Continue": {
+      "use": "Weiter",
+      "source": "common usage",
+      "note": "MetaMask: \"Fortfahren\"."
+    },
+    "Back": {
+      "use": "Zurück",
+      "source": "MetaMask"
+    }
+  },
+  "it": {
+    "seed phrase": {
+      "use": "frase di recupero",
+      "source": "common usage",
+      "note": "Italian crypto users also say \"seed phrase\" in English."
+    },
+    "wallet": {
+      "use": "Portafoglio",
+      "source": "BlueWallet"
+    },
+    "balance": {
+      "use": "Saldo",
+      "source": "common usage",
+      "note": "MetaMask it: \"Bilancio\" (wrong sense)."
+    },
+    "send": {
+      "use": "Invia",
+      "source": "MetaMask, BlueWallet"
+    },
+    "receive": {
+      "use": "Ricevi",
+      "source": "MetaMask, BlueWallet"
+    },
+    "swap": {
+      "use": "Scambia",
+      "source": "MetaMask"
+    },
+    "swapped": {
+      "use": "Scambiato",
+      "source": "common usage"
+    },
+    "sent": {
+      "use": "Inviato",
+      "source": "BlueWallet"
+    },
+    "received": {
+      "use": "Ricevuto",
+      "source": "BlueWallet"
+    },
+    "deposit": {
+      "use": "Deposita",
+      "source": "common usage"
+    },
+    "withdraw": {
+      "use": "Preleva",
+      "source": "common usage"
+    },
+    "network": {
+      "use": "Rete",
+      "source": "BlueWallet"
+    },
+    "address": {
+      "use": "Indirizzo",
+      "source": "MetaMask, BlueWallet"
+    },
+    "fee": {
+      "use": "Commissione",
+      "source": "BlueWallet"
+    },
+    "network fee": {
+      "use": "Commissione di rete",
+      "source": "BlueWallet",
+      "note": "Telegram: \"Costo di rete\"."
+    },
+    "minimum you get": {
+      "use": "Minimo ricevuto",
+      "source": "common usage"
+    },
+    "slippage": {
+      "use": "Slippage",
+      "source": "common usage"
+    },
+    "price impact": {
+      "use": "Impatto sul prezzo",
+      "source": "common usage"
+    },
+    "approve": {
+      "use": "Approva",
+      "source": "MetaMask"
+    },
+    "confirm": {
+      "use": "Conferma",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Password",
+      "source": "BlueWallet, Telegram"
+    },
+    "backup": {
+      "use": "Backup",
+      "source": "MetaMask (from \"Esegui il backup ora\")"
+    },
+    "back up": {
+      "use": "Esegui il backup",
+      "source": "MetaMask (minus \"ora\")"
+    },
+    "log out": {
+      "use": "Esci",
+      "source": "Telegram"
+    },
+    "lock": {
+      "use": "Blocca",
+      "source": "common usage",
+      "note": "MetaMask it: \"Disconnetti\" (wrong sense)."
+    },
+    "unlock": {
+      "use": "Sblocca",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Attività",
+      "source": "MetaMask"
+    },
+    "pending": {
+      "use": "In attesa",
+      "source": "common usage",
+      "note": "MetaMask: \"in corso\"; BlueWallet: \"Pendente\"."
+    },
+    "confirmed": {
+      "use": "Confermata",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Fallita",
+      "source": "MetaMask"
+    },
+    "refunded / came back": {
+      "use": "Rimborsato",
+      "source": "common usage"
+    },
+    "points": {
+      "use": "Punti",
+      "source": "common usage"
+    },
+    "claim": {
+      "use": "Riscatta",
+      "source": "common usage"
+    },
+    "earn": {
+      "use": "Guadagna",
+      "source": "common usage"
+    },
+    "task": {
+      "use": "Missione",
+      "source": "common usage",
+      "note": "\"Attività\" is taken by activity."
+    },
+    "agent": {
+      "use": "Agente",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Chat",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Moneta",
+      "source": "BlueWallet (plural \"Monete\")"
+    },
+    "token": {
+      "use": "Token",
+      "source": "common usage"
+    },
+    "max": {
+      "use": "Max",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"Massimo\"."
+    },
+    "copy": {
+      "use": "Copia",
+      "source": "BlueWallet, Telegram"
+    },
+    "share": {
+      "use": "Condividi",
+      "source": "Telegram"
+    },
+    "scan QR code": {
+      "use": "Scansiona codice QR",
+      "source": "MetaMask, BlueWallet (adapted)"
+    },
+    "memo / comment": {
+      "use": "Commento",
+      "source": "common usage (Telegram Wallet calls it \"comment\")",
+      "note": "MetaMask: \"promemoria\"; BlueWallet: \"Nota\"."
+    },
+    "gas": {
+      "use": "Gas",
+      "source": "common usage"
+    },
+    "Settings": {
+      "use": "Impostazioni",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Termini di utilizzo",
+      "source": "MetaMask (adapted from \"Termini di Uso\")",
+      "note": "Telegram: \"Termini di Servizio\"."
+    },
+    "Try again": {
+      "use": "Riprova",
+      "source": "BlueWallet"
+    },
+    "Not now": {
+      "use": "Non ora",
+      "source": "common usage"
+    },
+    "Done": {
+      "use": "Fatto",
+      "source": "BlueWallet, Telegram",
+      "note": "MetaMask: \"Finito\"."
+    },
+    "Cancel": {
+      "use": "Annulla",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Continue": {
+      "use": "Continua",
+      "source": "MetaMask, Telegram"
+    },
+    "Back": {
+      "use": "Indietro",
+      "source": "MetaMask, Telegram"
+    }
+  },
+  "tr": {
+    "seed phrase": {
+      "use": "kurtarma ifadesi",
+      "source": "common usage",
+      "note": "MetaMask: \"Gizli Kurtarma İfadesi\" (brand); Rainbow: \"Gizli İfade\"."
+    },
+    "wallet": {
+      "use": "Cüzdan",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "Bakiye",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "Gönder",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "receive": {
+      "use": "Al",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "Takas",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Değiştir\"."
+    },
+    "swapped": {
+      "use": "Takas edildi",
+      "source": "Rainbow"
+    },
+    "sent": {
+      "use": "Gönderildi",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"Gönderilen\"."
+    },
+    "received": {
+      "use": "Alınan",
+      "source": "MetaMask, Rainbow",
+      "note": "BlueWallet: \"Alındı\"."
+    },
+    "deposit": {
+      "use": "Para yatır",
+      "source": "MetaMask"
+    },
+    "withdraw": {
+      "use": "Para çek",
+      "source": "MetaMask (from \"Çek\")",
+      "note": "Rainbow: \"Çekme\"."
+    },
+    "network": {
+      "use": "Ağ",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "Adres",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "fee": {
+      "use": "Ücret",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "Ağ ücreti",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "minimum you get": {
+      "use": "Alınan minimum",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Asgari Alınan\"."
+    },
+    "slippage": {
+      "use": "Kayma",
+      "source": "MetaMask, Rainbow"
+    },
+    "price impact": {
+      "use": "Fiyat etkisi",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "Onayla",
+      "source": "MetaMask, Rainbow"
+    },
+    "confirm": {
+      "use": "Onayla",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Şifre",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "Yedek",
+      "source": "common usage",
+      "note": "MetaMask: \"Yedekle\" (verb)."
+    },
+    "back up": {
+      "use": "Yedekle",
+      "source": "MetaMask"
+    },
+    "log out": {
+      "use": "Çıkış yap",
+      "source": "Rainbow"
+    },
+    "lock": {
+      "use": "Kilitle",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Kilidi Aç",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "İşlem Geçmişi",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Aktivite\"."
+    },
+    "pending": {
+      "use": "Beklemede",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"Bekliyor\"."
+    },
+    "confirmed": {
+      "use": "Onaylandı",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Başarısız",
+      "source": "Rainbow",
+      "note": "MetaMask: \"Başarısız oldu\"."
+    },
+    "refunded / came back": {
+      "use": "İade edildi",
+      "source": "MetaMask (from \"Size para iadesi yapıldı\")"
+    },
+    "points": {
+      "use": "Puan",
+      "source": "MetaMask (from \"Tah. puanlar\")"
+    },
+    "claim": {
+      "use": "Talep et",
+      "source": "Rainbow"
+    },
+    "earn": {
+      "use": "Kazan",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "Görev",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Ajan",
+      "source": "common usage",
+      "note": "Some Turkish AI apps say \"Asistan\"."
+    },
+    "chat": {
+      "use": "Sohbet",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Coin",
+      "source": "BlueWallet (plural \"Coinler\")"
+    },
+    "token": {
+      "use": "Token",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Jeton\"."
+    },
+    "max": {
+      "use": "Maks",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"Maksimum\"."
+    },
+    "copy": {
+      "use": "Kopyala",
+      "source": "MetaMask, Rainbow",
+      "note": "BlueWallet: \"Kopya\"."
+    },
+    "share": {
+      "use": "Paylaş",
+      "source": "Rainbow"
+    },
+    "scan QR code": {
+      "use": "QR kodunu tara",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"QR Kodu Tara\"."
+    },
+    "memo / comment": {
+      "use": "Açıklama",
+      "source": "common usage",
+      "note": "BlueWallet: \"Not\"; MetaMask: \"memo\". Açıklama is the transfer-note word Turkish banks use."
+    },
+    "gas": {
+      "use": "Gaz",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "Ayarlar",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Kullanım Şartları",
+      "source": "MetaMask, Rainbow"
+    },
+    "Try again": {
+      "use": "Tekrar dene",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"Tekrar deneyin\"."
+    },
+    "Not now": {
+      "use": "Şimdi değil",
+      "source": "MetaMask, Rainbow"
+    },
+    "Done": {
+      "use": "Bitti",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Tamamlandı\"; BlueWallet: \"Tamam\"."
+    },
+    "Cancel": {
+      "use": "İptal",
+      "source": "MetaMask, Rainbow, BlueWallet",
+      "note": "Telegram: \"İptal et\"."
+    },
+    "Continue": {
+      "use": "Devam Et",
+      "source": "MetaMask, Rainbow"
+    },
+    "Back": {
+      "use": "Geri",
+      "source": "MetaMask, Rainbow"
+    }
+  },
+  "id": {
+    "seed phrase": {
+      "use": "frasa pemulihan",
+      "source": "common usage",
+      "note": "MetaMask: \"Frasa Pemulihan Rahasia\" (brand); Rainbow: \"Frasa Rahasia\"."
+    },
+    "wallet": {
+      "use": "Dompet",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "Saldo",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "Kirim",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "receive": {
+      "use": "Terima",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "Swap",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Tukar\"."
+    },
+    "swapped": {
+      "use": "Ditukar",
+      "source": "MetaMask, Rainbow"
+    },
+    "sent": {
+      "use": "Terkirim",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"Dikirim\"."
+    },
+    "received": {
+      "use": "Diterima",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "deposit": {
+      "use": "Deposit",
+      "source": "MetaMask, Rainbow"
+    },
+    "withdraw": {
+      "use": "Tarik",
+      "source": "MetaMask, Rainbow"
+    },
+    "network": {
+      "use": "Jaringan",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "Alamat",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "fee": {
+      "use": "Biaya",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "Biaya jaringan",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "minimum you get": {
+      "use": "Minimum yang diterima",
+      "source": "MetaMask, Rainbow"
+    },
+    "slippage": {
+      "use": "Selip",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Slippage\"."
+    },
+    "price impact": {
+      "use": "Dampak harga",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "Setujui",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Disetujui\"."
+    },
+    "confirm": {
+      "use": "Konfirmasi",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"Konfirmasikan\"."
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Kata sandi",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "Cadangan",
+      "source": "common usage",
+      "note": "MetaMask: \"Pencadangan\"."
+    },
+    "back up": {
+      "use": "Cadangkan",
+      "source": "MetaMask, Rainbow (minus \"sekarang\")"
+    },
+    "log out": {
+      "use": "Keluar",
+      "source": "Rainbow"
+    },
+    "lock": {
+      "use": "Kunci",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Buka kunci",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"Buka\"."
+    },
+    "activity": {
+      "use": "Aktivitas",
+      "source": "MetaMask, Rainbow"
+    },
+    "pending": {
+      "use": "Tertunda",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"Menunggu\"."
+    },
+    "confirmed": {
+      "use": "Dikonfirmasi",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Gagal",
+      "source": "MetaMask, Rainbow"
+    },
+    "refunded / came back": {
+      "use": "Dikembalikan",
+      "source": "MetaMask (from \"Anda menerima pengembalian dana\")"
+    },
+    "points": {
+      "use": "Poin",
+      "source": "MetaMask (from \"Estimasi poin\")"
+    },
+    "claim": {
+      "use": "Klaim",
+      "source": "Rainbow"
+    },
+    "earn": {
+      "use": "Dapatkan",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "Tugas",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Agen",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Chat",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Koin",
+      "source": "BlueWallet"
+    },
+    "token": {
+      "use": "Token",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "Maks",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "copy": {
+      "use": "Salin",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "share": {
+      "use": "Bagikan",
+      "source": "Rainbow, Telegram"
+    },
+    "scan QR code": {
+      "use": "Pindai kode QR",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"Pindai QR Code\"."
+    },
+    "memo / comment": {
+      "use": "Memo",
+      "source": "MetaMask, BlueWallet"
+    },
+    "gas": {
+      "use": "Gas",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "Pengaturan",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Ketentuan penggunaan",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Syarat Penggunaan\"."
+    },
+    "Try again": {
+      "use": "Coba lagi",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Not now": {
+      "use": "Tidak sekarang",
+      "source": "MetaMask",
+      "note": "Rainbow: \"Bukan Sekarang\"."
+    },
+    "Done": {
+      "use": "Selesai",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Cancel": {
+      "use": "Batal",
+      "source": "MetaMask, Rainbow, Telegram",
+      "note": "BlueWallet: \"Batalkan\"."
+    },
+    "Continue": {
+      "use": "Lanjutkan",
+      "source": "MetaMask, Rainbow"
+    },
+    "Back": {
+      "use": "Kembali",
+      "source": "MetaMask, Rainbow"
+    }
+  },
+  "vi": {
+    "seed phrase": {
+      "use": "cụm từ khôi phục",
+      "source": "common usage",
+      "note": "MetaMask: \"Cụm từ khôi phục bí mật\" (brand). \"seed phrase\" in English is also common."
+    },
+    "wallet": {
+      "use": "Ví",
+      "source": "MetaMask, BlueWallet"
+    },
+    "balance": {
+      "use": "Số dư",
+      "source": "MetaMask"
+    },
+    "send": {
+      "use": "Gửi",
+      "source": "MetaMask, BlueWallet"
+    },
+    "receive": {
+      "use": "Nhận",
+      "source": "MetaMask, BlueWallet"
+    },
+    "swap": {
+      "use": "Hoán đổi",
+      "source": "MetaMask"
+    },
+    "swapped": {
+      "use": "Đã hoán đổi",
+      "source": "MetaMask"
+    },
+    "sent": {
+      "use": "Đã gửi",
+      "source": "MetaMask, BlueWallet"
+    },
+    "received": {
+      "use": "Đã nhận",
+      "source": "MetaMask, BlueWallet"
+    },
+    "deposit": {
+      "use": "Nạp tiền",
+      "source": "MetaMask"
+    },
+    "withdraw": {
+      "use": "Rút tiền",
+      "source": "MetaMask"
+    },
+    "network": {
+      "use": "Mạng",
+      "source": "MetaMask, BlueWallet"
+    },
+    "address": {
+      "use": "Địa chỉ",
+      "source": "MetaMask, BlueWallet"
+    },
+    "fee": {
+      "use": "Phí",
+      "source": "BlueWallet"
+    },
+    "network fee": {
+      "use": "Phí mạng",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "minimum you get": {
+      "use": "Tối thiểu nhận được",
+      "source": "MetaMask"
+    },
+    "slippage": {
+      "use": "Trượt giá",
+      "source": "MetaMask"
+    },
+    "price impact": {
+      "use": "Tác động giá",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "Chấp thuận",
+      "source": "MetaMask"
+    },
+    "confirm": {
+      "use": "Xác nhận",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Mật khẩu",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "Sao lưu",
+      "source": "MetaMask"
+    },
+    "back up": {
+      "use": "Sao lưu",
+      "source": "MetaMask (minus \"ngay\")"
+    },
+    "log out": {
+      "use": "Đăng xuất",
+      "source": "common usage"
+    },
+    "lock": {
+      "use": "Khóa",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "Mở khóa",
+      "source": "MetaMask"
+    },
+    "activity": {
+      "use": "Hoạt động",
+      "source": "MetaMask"
+    },
+    "pending": {
+      "use": "Chờ xử lý",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"Đang chờ giải quyết\"."
+    },
+    "confirmed": {
+      "use": "Đã xác nhận",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Thất bại",
+      "source": "MetaMask"
+    },
+    "refunded / came back": {
+      "use": "Đã hoàn tiền",
+      "source": "MetaMask (from \"Bạn đã được hoàn tiền\")"
+    },
+    "points": {
+      "use": "Điểm",
+      "source": "MetaMask (from \"Điểm ước tính\")"
+    },
+    "claim": {
+      "use": "Nhận",
+      "source": "common usage",
+      "note": "Same word as receive; fine in context."
+    },
+    "earn": {
+      "use": "Kiếm",
+      "source": "MetaMask (from \"Kiếm lợi nhuận\")"
+    },
+    "task": {
+      "use": "Nhiệm vụ",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Tác nhân AI",
+      "source": "common usage",
+      "note": "Many Vietnamese apps keep \"Agent\"."
+    },
+    "chat": {
+      "use": "Trò chuyện",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Coin",
+      "source": "BlueWallet"
+    },
+    "token": {
+      "use": "Token",
+      "source": "MetaMask"
+    },
+    "max": {
+      "use": "Tối đa",
+      "source": "MetaMask, BlueWallet"
+    },
+    "copy": {
+      "use": "Sao chép",
+      "source": "MetaMask, BlueWallet"
+    },
+    "share": {
+      "use": "Chia sẻ",
+      "source": "Telegram"
+    },
+    "scan QR code": {
+      "use": "Quét mã QR",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "Ghi chú",
+      "source": "common usage",
+      "note": "MetaMask: \"bản ghi nhớ\"; BlueWallet: \"Ghi nhớ\". Banks say \"Nội dung\"."
+    },
+    "gas": {
+      "use": "Gas",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "Cài đặt",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Điều khoản sử dụng",
+      "source": "MetaMask"
+    },
+    "Try again": {
+      "use": "Thử lại",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Not now": {
+      "use": "Để sau",
+      "source": "common usage",
+      "note": "MetaMask: \"Không phải bây giờ\" (literal)."
+    },
+    "Done": {
+      "use": "Xong",
+      "source": "common usage",
+      "note": "MetaMask: \"Hoàn tất\"; BlueWallet: \"Đã xong\"."
+    },
+    "Cancel": {
+      "use": "Hủy",
+      "source": "MetaMask",
+      "note": "Telegram: \"Hủy bỏ\"."
+    },
+    "Continue": {
+      "use": "Tiếp tục",
+      "source": "MetaMask"
+    },
+    "Back": {
+      "use": "Quay lại",
+      "source": "MetaMask"
+    }
+  },
+  "ja": {
+    "seed phrase": {
+      "use": "シードフレーズ",
+      "source": "common usage",
+      "note": "MetaMask: \"シークレットリカバリーフレーズ\" (brand); Rainbow: \"シークレットフレーズ\"."
+    },
+    "wallet": {
+      "use": "ウォレット",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "残高",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "送金",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"送信する\"."
+    },
+    "receive": {
+      "use": "受取",
+      "source": "MetaMask",
+      "note": "Rainbow: \"受け取る\"; BlueWallet: \"入金\"."
+    },
+    "swap": {
+      "use": "スワップ",
+      "source": "MetaMask",
+      "note": "Rainbow: \"交換する\"."
+    },
+    "swapped": {
+      "use": "スワップ完了",
+      "source": "MetaMask",
+      "note": "Rainbow: \"スワップ済み\"."
+    },
+    "sent": {
+      "use": "送金完了",
+      "source": "MetaMask (adapted from \"送信完了\")",
+      "note": "Matches 送金 for send."
+    },
+    "received": {
+      "use": "受取完了",
+      "source": "MetaMask (adapted from \"受け取りました\")"
+    },
+    "deposit": {
+      "use": "入金",
+      "source": "MetaMask (from \"入金する\")"
+    },
+    "withdraw": {
+      "use": "出金",
+      "source": "MetaMask",
+      "note": "Rainbow: \"引き出す\"."
+    },
+    "network": {
+      "use": "ネットワーク",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"Network\"."
+    },
+    "address": {
+      "use": "アドレス",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"住所\" (postal address; wrong)."
+    },
+    "fee": {
+      "use": "手数料",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "ネットワーク手数料",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "minimum you get": {
+      "use": "最低受取額",
+      "source": "MetaMask",
+      "note": "Rainbow: \"受け取る最小額\"."
+    },
+    "slippage": {
+      "use": "スリッページ",
+      "source": "MetaMask, Rainbow"
+    },
+    "price impact": {
+      "use": "プライスインパクト",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "承認",
+      "source": "MetaMask, Rainbow"
+    },
+    "confirm": {
+      "use": "確認",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "パスワード",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "バックアップ",
+      "source": "MetaMask"
+    },
+    "back up": {
+      "use": "バックアップする",
+      "source": "Rainbow (minus \"今すぐ\")"
+    },
+    "log out": {
+      "use": "ログアウト",
+      "source": "Rainbow"
+    },
+    "lock": {
+      "use": "ロック",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "ロック解除",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"ロックを解除\"."
+    },
+    "activity": {
+      "use": "アクティビティ",
+      "source": "MetaMask, Rainbow"
+    },
+    "pending": {
+      "use": "保留中",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "confirmed": {
+      "use": "確定",
+      "source": "MetaMask (from \"確定されました\")"
+    },
+    "failed": {
+      "use": "失敗",
+      "source": "MetaMask, Rainbow"
+    },
+    "refunded / came back": {
+      "use": "返金済み",
+      "source": "MetaMask (from \"返金が行われました\")"
+    },
+    "points": {
+      "use": "ポイント",
+      "source": "MetaMask (from \"推定ポイント数\")"
+    },
+    "claim": {
+      "use": "受け取る",
+      "source": "common usage",
+      "note": "Rainbow: \"請求\" (means bill/charge)."
+    },
+    "earn": {
+      "use": "稼ぐ",
+      "source": "common usage",
+      "note": "MetaMask: \"収益化\"."
+    },
+    "task": {
+      "use": "タスク",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "エージェント",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "チャット",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "コイン",
+      "source": "BlueWallet"
+    },
+    "token": {
+      "use": "トークン",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "最大",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"最大額\"."
+    },
+    "copy": {
+      "use": "コピー",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"Copy\"."
+    },
+    "share": {
+      "use": "共有",
+      "source": "Telegram",
+      "note": "Rainbow: \"共有する\"."
+    },
+    "scan QR code": {
+      "use": "QRコードをスキャン",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "メモ",
+      "source": "MetaMask, BlueWallet"
+    },
+    "gas": {
+      "use": "ガス代",
+      "source": "common usage",
+      "note": "MetaMask: \"ガス\"."
+    },
+    "Settings": {
+      "use": "設定",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "利用規約",
+      "source": "MetaMask, Rainbow"
+    },
+    "Try again": {
+      "use": "再試行",
+      "source": "MetaMask (from \"再試行してください\")"
+    },
+    "Not now": {
+      "use": "後で",
+      "source": "MetaMask",
+      "note": "Rainbow: \"今はやめる\"."
+    },
+    "Done": {
+      "use": "完了",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "Cancel": {
+      "use": "キャンセル",
+      "source": "MetaMask, Rainbow, Telegram",
+      "note": "BlueWallet: \"中止\"."
+    },
+    "Continue": {
+      "use": "続ける",
+      "source": "Rainbow",
+      "note": "MetaMask: \"続行\"."
+    },
+    "Back": {
+      "use": "戻る",
+      "source": "MetaMask, Rainbow"
+    }
+  },
+  "ko": {
+    "seed phrase": {
+      "use": "시드 문구",
+      "source": "common usage",
+      "note": "MetaMask: \"비밀복구구문\" (brand); Rainbow: \"비밀 구문\"."
+    },
+    "wallet": {
+      "use": "지갑",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "잔액",
+      "source": "MetaMask",
+      "note": "Rainbow: \"균형\" (means equilibrium; wrong)."
+    },
+    "send": {
+      "use": "보내기",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"전송\"."
+    },
+    "receive": {
+      "use": "받기",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "스왑",
+      "source": "MetaMask",
+      "note": "Rainbow: \"교환\"."
+    },
+    "swapped": {
+      "use": "스왑 완료",
+      "source": "MetaMask",
+      "note": "Rainbow: \"교환됨\"."
+    },
+    "sent": {
+      "use": "보냄",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"전송됨\"."
+    },
+    "received": {
+      "use": "받음",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "deposit": {
+      "use": "입금",
+      "source": "common usage",
+      "note": "MetaMask: \"예치\"; Rainbow: \"예금\"."
+    },
+    "withdraw": {
+      "use": "출금",
+      "source": "MetaMask"
+    },
+    "network": {
+      "use": "네트워크",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "주소",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "fee": {
+      "use": "수수료",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "네트워크 수수료",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "minimum you get": {
+      "use": "최소 수령액",
+      "source": "MetaMask",
+      "note": "Rainbow: \"최소 수령량\"."
+    },
+    "slippage": {
+      "use": "슬리피지",
+      "source": "MetaMask, Rainbow"
+    },
+    "price impact": {
+      "use": "가격 영향",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "승인",
+      "source": "MetaMask",
+      "note": "Rainbow: \"승인하기\"."
+    },
+    "confirm": {
+      "use": "확인",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"컨펌\"."
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "비밀번호",
+      "source": "MetaMask, Telegram",
+      "note": "BlueWallet: \"패스워드\"."
+    },
+    "backup": {
+      "use": "백업",
+      "source": "MetaMask"
+    },
+    "back up": {
+      "use": "백업하기",
+      "source": "Rainbow (from \"지금 백업하기\")"
+    },
+    "log out": {
+      "use": "로그아웃",
+      "source": "Rainbow, Telegram"
+    },
+    "lock": {
+      "use": "잠금",
+      "source": "MetaMask"
+    },
+    "unlock": {
+      "use": "잠금 해제",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"잠금해제\"."
+    },
+    "activity": {
+      "use": "활동",
+      "source": "MetaMask, Rainbow"
+    },
+    "pending": {
+      "use": "보류 중",
+      "source": "MetaMask, Rainbow"
+    },
+    "confirmed": {
+      "use": "확인됨",
+      "source": "common usage",
+      "note": "MetaMask: \"컨펌\"."
+    },
+    "failed": {
+      "use": "실패",
+      "source": "MetaMask, Rainbow"
+    },
+    "refunded / came back": {
+      "use": "환불됨",
+      "source": "MetaMask (from \"환불되었습니다\")"
+    },
+    "points": {
+      "use": "포인트",
+      "source": "MetaMask (from \"예상 포인트\")"
+    },
+    "claim": {
+      "use": "수령",
+      "source": "common usage",
+      "note": "Rainbow: \"청구\" (means bill)."
+    },
+    "earn": {
+      "use": "수익 얻기",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "미션",
+      "source": "common usage",
+      "note": "Korean reward apps say 미션."
+    },
+    "agent": {
+      "use": "에이전트",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "채팅",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "코인",
+      "source": "BlueWallet"
+    },
+    "token": {
+      "use": "토큰",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "최대",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "copy": {
+      "use": "복사",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "share": {
+      "use": "공유",
+      "source": "Rainbow, Telegram"
+    },
+    "scan QR code": {
+      "use": "QR 코드 스캔",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "메모",
+      "source": "MetaMask, BlueWallet"
+    },
+    "gas": {
+      "use": "가스비",
+      "source": "common usage",
+      "note": "MetaMask: \"가스\"."
+    },
+    "Settings": {
+      "use": "설정",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "이용 약관",
+      "source": "Rainbow, Telegram",
+      "note": "MetaMask: \"이용약관\"."
+    },
+    "Try again": {
+      "use": "다시 시도",
+      "source": "MetaMask, Rainbow",
+      "note": "BlueWallet: \"다시 시도하기\"."
+    },
+    "Not now": {
+      "use": "나중에",
+      "source": "MetaMask"
+    },
+    "Done": {
+      "use": "완료",
+      "source": "MetaMask, Rainbow"
+    },
+    "Cancel": {
+      "use": "취소",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Continue": {
+      "use": "계속",
+      "source": "MetaMask, Rainbow"
+    },
+    "Back": {
+      "use": "뒤로",
+      "source": "MetaMask, Rainbow"
+    }
+  },
+  "hi": {
+    "seed phrase": {
+      "use": "सीड फ्रेज़",
+      "source": "common usage",
+      "note": "MetaMask: \"सीक्रेट रिकवरी फ्रेज़\" (brand); Rainbow: \"गुप्त वाक्यांश\"."
+    },
+    "wallet": {
+      "use": "वॉलेट",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "balance": {
+      "use": "बैलेंस",
+      "source": "MetaMask, Rainbow"
+    },
+    "send": {
+      "use": "भेजें",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "receive": {
+      "use": "प्राप्त करें",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "swap": {
+      "use": "स्वैप करें",
+      "source": "MetaMask",
+      "note": "Rainbow: \"अदला-बदली करें\"."
+    },
+    "swapped": {
+      "use": "स्वैप किया गया",
+      "source": "MetaMask",
+      "note": "Rainbow: \"स्वैप\"."
+    },
+    "sent": {
+      "use": "भेजा गया",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"भेजा\"."
+    },
+    "received": {
+      "use": "प्राप्त हुआ",
+      "source": "BlueWallet"
+    },
+    "deposit": {
+      "use": "डिपॉज़िट करें",
+      "source": "MetaMask",
+      "note": "Rainbow: \"जमा\"."
+    },
+    "withdraw": {
+      "use": "निकालें",
+      "source": "MetaMask",
+      "note": "Rainbow: \"निकासी\"."
+    },
+    "network": {
+      "use": "नेटवर्क",
+      "source": "MetaMask, Rainbow, BlueWallet"
+    },
+    "address": {
+      "use": "पता",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"एड्रेस\"."
+    },
+    "fee": {
+      "use": "शुल्क",
+      "source": "Rainbow, BlueWallet"
+    },
+    "network fee": {
+      "use": "नेटवर्क शुल्क",
+      "source": "Rainbow, BlueWallet, Telegram",
+      "note": "MetaMask: \"नेटवर्क फीस\"."
+    },
+    "minimum you get": {
+      "use": "न्यूनतम प्राप्ति",
+      "source": "MetaMask, Rainbow (adapted)"
+    },
+    "slippage": {
+      "use": "स्लिपेज",
+      "source": "MetaMask",
+      "note": "Rainbow: \"सर्वडा\" (wrong)."
+    },
+    "price impact": {
+      "use": "कीमत का प्रभाव",
+      "source": "MetaMask"
+    },
+    "approve": {
+      "use": "एप्रूव करें",
+      "source": "MetaMask",
+      "note": "Rainbow: \"मंजूरी दें\"."
+    },
+    "confirm": {
+      "use": "पुष्टि करें",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"कन्फर्म करें\"."
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "पासवर्ड",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "बैकअप",
+      "source": "MetaMask"
+    },
+    "back up": {
+      "use": "बैकअप लें",
+      "source": "MetaMask (minus \"अभी\")"
+    },
+    "log out": {
+      "use": "लॉग आउट",
+      "source": "Rainbow"
+    },
+    "lock": {
+      "use": "लॉक करें",
+      "source": "MetaMask (adapted from \"लॉक\")"
+    },
+    "unlock": {
+      "use": "अनलॉक करें",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "एक्टिविटी",
+      "source": "MetaMask",
+      "note": "Rainbow: \"गतिविधि\"."
+    },
+    "pending": {
+      "use": "लंबित",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"अभी पूरा नहीं हुआ\"."
+    },
+    "confirmed": {
+      "use": "कन्फर्म हुआ",
+      "source": "MetaMask (adapted)"
+    },
+    "failed": {
+      "use": "विफल हुआ",
+      "source": "MetaMask",
+      "note": "Rainbow: \"विफल\"."
+    },
+    "refunded / came back": {
+      "use": "रिफ़ंड हुआ",
+      "source": "MetaMask (from \"आपको रिफ़ंड कर दिया गया था\")"
+    },
+    "points": {
+      "use": "पॉइंट्स",
+      "source": "MetaMask (from \"अनुमानित पॉइंट्स\")"
+    },
+    "claim": {
+      "use": "क्लेम करें",
+      "source": "common usage",
+      "note": "Rainbow: \"दावा करें\" (legal claim)."
+    },
+    "earn": {
+      "use": "कमाएं",
+      "source": "MetaMask"
+    },
+    "task": {
+      "use": "टास्क",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "एजेंट",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "चैट",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "कॉइन",
+      "source": "common usage",
+      "note": "BlueWallet: \"सिक्के\" (literal)."
+    },
+    "token": {
+      "use": "टोकन",
+      "source": "MetaMask, Rainbow"
+    },
+    "max": {
+      "use": "अधिकतम",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"मैक्स\"."
+    },
+    "copy": {
+      "use": "कॉपी करें",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"कॉपी\"."
+    },
+    "share": {
+      "use": "शेयर करें",
+      "source": "Telegram",
+      "note": "Rainbow: \"साझा करें\"."
+    },
+    "scan QR code": {
+      "use": "QR कोड स्कैन करें",
+      "source": "MetaMask, BlueWallet"
+    },
+    "memo / comment": {
+      "use": "मेमो",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"ज्ञापन\" (formal, rarely used)."
+    },
+    "gas": {
+      "use": "गैस",
+      "source": "MetaMask"
+    },
+    "Settings": {
+      "use": "सेटिंग्स",
+      "source": "MetaMask, Rainbow, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "उपयोग की शर्तें",
+      "source": "MetaMask, Rainbow"
+    },
+    "Try again": {
+      "use": "फिर से प्रयास करें",
+      "source": "MetaMask, BlueWallet",
+      "note": "Rainbow: \"पुनः प्रयास करें\"."
+    },
+    "Not now": {
+      "use": "अभी नहीं",
+      "source": "MetaMask, Rainbow"
+    },
+    "Done": {
+      "use": "हो गया",
+      "source": "Rainbow, BlueWallet",
+      "note": "MetaMask: \"पूरा हुआ\"."
+    },
+    "Cancel": {
+      "use": "रद्द करें",
+      "source": "Rainbow, BlueWallet, Telegram",
+      "note": "MetaMask: \"कैंसिल करें\"."
+    },
+    "Continue": {
+      "use": "जारी रखें",
+      "source": "MetaMask, Rainbow"
+    },
+    "Back": {
+      "use": "वापस",
+      "source": "Rainbow",
+      "note": "MetaMask: \"वापस जाएं\"."
+    }
+  },
+  "pl": {
+    "seed phrase": {
+      "use": "fraza seed",
+      "source": "common usage",
+      "note": "Also \"fraza odzyskiwania\"."
+    },
+    "wallet": {
+      "use": "Portfel",
+      "source": "BlueWallet"
+    },
+    "balance": {
+      "use": "Saldo",
+      "source": "common usage",
+      "note": "MetaMask pl: \"Ilość środków\"."
+    },
+    "send": {
+      "use": "Wyślij",
+      "source": "MetaMask, BlueWallet"
+    },
+    "receive": {
+      "use": "Odbierz",
+      "source": "BlueWallet"
+    },
+    "swap": {
+      "use": "Wymień",
+      "source": "common usage"
+    },
+    "swapped": {
+      "use": "Wymieniono",
+      "source": "common usage"
+    },
+    "sent": {
+      "use": "Wysłano",
+      "source": "BlueWallet"
+    },
+    "received": {
+      "use": "Odebrano",
+      "source": "BlueWallet"
+    },
+    "deposit": {
+      "use": "Wpłać",
+      "source": "common usage"
+    },
+    "withdraw": {
+      "use": "Wypłać",
+      "source": "common usage"
+    },
+    "network": {
+      "use": "Sieć",
+      "source": "BlueWallet"
+    },
+    "address": {
+      "use": "Adres",
+      "source": "BlueWallet"
+    },
+    "fee": {
+      "use": "Opłata",
+      "source": "BlueWallet"
+    },
+    "network fee": {
+      "use": "Opłata sieciowa",
+      "source": "BlueWallet",
+      "note": "Telegram: \"Opłaty sieciowe\"."
+    },
+    "minimum you get": {
+      "use": "Minimalna kwota",
+      "source": "common usage"
+    },
+    "slippage": {
+      "use": "Poślizg cenowy",
+      "source": "common usage"
+    },
+    "price impact": {
+      "use": "Wpływ na cenę",
+      "source": "common usage"
+    },
+    "approve": {
+      "use": "Zatwierdź",
+      "source": "common usage"
+    },
+    "confirm": {
+      "use": "Potwierdź",
+      "source": "MetaMask, BlueWallet"
+    },
+    "Face ID": {
+      "use": "Face ID",
+      "source": "Apple (support.apple.com/108411, brand name kept)"
+    },
+    "password": {
+      "use": "Hasło",
+      "source": "MetaMask, BlueWallet"
+    },
+    "backup": {
+      "use": "Kopia zapasowa",
+      "source": "MetaMask (from \"Utwórz kopię zapasową\")"
+    },
+    "back up": {
+      "use": "Utwórz kopię zapasową",
+      "source": "MetaMask"
+    },
+    "log out": {
+      "use": "Wyloguj się",
+      "source": "MetaMask (pl uses it for lock)"
+    },
+    "lock": {
+      "use": "Zablokuj",
+      "source": "common usage",
+      "note": "MetaMask pl says \"Wyloguj się\" for lock."
+    },
+    "unlock": {
+      "use": "Odblokuj",
+      "source": "MetaMask, BlueWallet"
+    },
+    "activity": {
+      "use": "Aktywność",
+      "source": "common usage"
+    },
+    "pending": {
+      "use": "Oczekuje",
+      "source": "BlueWallet",
+      "note": "MetaMask: \"oczekiwanie\"."
+    },
+    "confirmed": {
+      "use": "Potwierdzone",
+      "source": "MetaMask"
+    },
+    "failed": {
+      "use": "Nie udało się",
+      "source": "MetaMask"
+    },
+    "refunded / came back": {
+      "use": "Zwrócono",
+      "source": "common usage"
+    },
+    "points": {
+      "use": "Punkty",
+      "source": "common usage"
+    },
+    "claim": {
+      "use": "Odbierz",
+      "source": "common usage",
+      "note": "Same word as receive; fine in context."
+    },
+    "earn": {
+      "use": "Zarabiaj",
+      "source": "common usage"
+    },
+    "task": {
+      "use": "Zadanie",
+      "source": "common usage"
+    },
+    "agent": {
+      "use": "Agent",
+      "source": "common usage"
+    },
+    "chat": {
+      "use": "Czat",
+      "source": "common usage"
+    },
+    "coin": {
+      "use": "Moneta",
+      "source": "BlueWallet (plural \"Monety\")"
+    },
+    "token": {
+      "use": "Token",
+      "source": "common usage"
+    },
+    "max": {
+      "use": "Maks.",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"Max\"."
+    },
+    "copy": {
+      "use": "Kopiuj",
+      "source": "BlueWallet"
+    },
+    "share": {
+      "use": "Udostępnij",
+      "source": "common usage"
+    },
+    "scan QR code": {
+      "use": "Skanuj kod QR",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"Zeskanuj kod QR\"."
+    },
+    "memo / comment": {
+      "use": "Notatka",
+      "source": "BlueWallet"
+    },
+    "gas": {
+      "use": "Gas",
+      "source": "common usage"
+    },
+    "Settings": {
+      "use": "Ustawienia",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Terms": {
+      "use": "Regulamin",
+      "source": "MetaMask"
+    },
+    "Try again": {
+      "use": "Spróbuj ponownie",
+      "source": "BlueWallet"
+    },
+    "Not now": {
+      "use": "Nie teraz",
+      "source": "common usage"
+    },
+    "Done": {
+      "use": "Gotowe",
+      "source": "MetaMask",
+      "note": "BlueWallet: \"Zrobione\"."
+    },
+    "Cancel": {
+      "use": "Anuluj",
+      "source": "MetaMask, BlueWallet, Telegram"
+    },
+    "Continue": {
+      "use": "Kontynuuj",
+      "source": "common usage"
+    },
+    "Back": {
+      "use": "Wstecz",
+      "source": "MetaMask"
+    }
+  }
+}

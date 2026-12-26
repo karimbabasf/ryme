@@ -1,0 +1,128 @@
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-name { display: block; font-size: 1.46875rem; }
+/* The outline is as tall as the type it was cut from, and sits a hair low so its capital is in line with the cubes. */
+.wordmark { position: relative; top: 0.0965em; display: block; width: auto; height: 0.965em; }
+
+.home { padding-inline: var(--margin); }
+/* Room below an open coin, as on the iPhone: the one scroll that opens it reaches its place, even for the last coin, and nothing moves after. */
+.home[data-open] { padding-top: 2px; padding-bottom: calc(var(--view-height, 100dvh) * 0.6); }
+
+.balance { display: flex; flex-direction: column; align-items: center; padding: 46px 0 41px; text-align: center; }
+.balance-label { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; color: var(--dim); font-size: 1.0625rem; line-height: 1.5rem; }
+.total { font-size: min(4rem, 16.4vw); line-height: 4.75rem; margin-top: -5px; font-weight: 500; letter-spacing: -0.04em; white-space: nowrap; }
+.total[data-long] { font-size: min(3rem, 12.2vw); }
+.balance-change { margin-top: -4px; color: var(--faint); font-size: 1.0625rem; line-height: 1.5rem; }
+.balance-none { margin: 12px 0; font-size: 1.75rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.balance[data-stale] .total { color: var(--dim); }
+.balance[data-stale] { padding-top: 42px; }
+/* As tall as the line it stands in, so the page does not move. How old the numbers are is said under them. */
+.chip { display: inline-flex; align-items: center; gap: 5px; min-height: 22px; padding: 0 8px; border-radius: 11px; background: var(--surface); font-size: 0.875rem; line-height: 1.25rem; }
+/*
+ * Less room on a shorter page, by the iPhone's steps (BalanceHeader.room: over 860, over 720, the rest). In Telegram the page starts under
+ * Telegram's own bar, so a Pro Max has 824 and takes the middle step, seen on one. The tallest step is the design's frame.
+ * The others keep the iPhone's distance from the middle of the Ryme row to the middle of the label: this bar is 12 shorter than its 72.
+ */
+@media (max-height: 860px) { .balance { padding-block: 23px 27px; } .balance[data-stale] { padding-top: 19px; } }
+@media (max-height: 720px) { .balance { padding-block: 5px 15px; } .balance[data-stale] { padding-top: 1px; } }
+
+.actions { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+.list-title { margin: 22px 0 3px; font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+
+.coin { position: relative; }
+.home[data-open] .coin + .coin { margin-top: 6px; }
+/* See warm.tsx. Beyond the edge, so it is laid out and drawn but never seen. */
+.warm { position: fixed; top: 0; left: calc(100% - 1px); width: 390px; clip-path: inset(0 100% 0 0); pointer-events: none; }
+.stage > .scroller { position: relative; }
+/* Behind the list at its top, where the list rests while it reads again. */
+.pull { position: absolute; top: 0; left: 0; right: 0; height: 60px; display: grid; place-items: center; pointer-events: none; }
+.coin > .ground { opacity: 0; transition: opacity 200ms ease-out 160ms; }
+.coin[data-open] > .ground { opacity: 1; transition: opacity 120ms ease-out; }
+.coin-head { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; padding: 4px; border-radius: var(--control); }
+.coin-head:not(:disabled):active { scale: 0.98; }
+.coin-mark { flex: none; width: 44px; height: 44px; }
+.coin-words { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
+.coin-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.coin-under { max-width: 100%; color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; margin-top: 1px; }
+.coin-worth { flex: 0 1 auto; text-align: right; display: flex; flex-direction: column; align-items: flex-end; }
+.coin-value { overflow-wrap: anywhere; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; letter-spacing: -0.01em; }
+.coin-change { margin-top: 1px; font-size: 0.875rem; line-height: 1.25rem; }
+
+.coin[data-open] .coin-head { gap: 12px; min-height: 72px; padding: 20px 20px 12px; border-radius: var(--card); }
+.coin[data-open] .coin-mark { width: 40px; height: 40px; }
+.coin-close { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--white); }
+
+.open { container-type: inline-size; position: relative; padding: 0 20px 20px; }
+.price { width: fit-content; line-height: 3rem; font-weight: 500; letter-spacing: -0.035em; white-space: nowrap; margin-top: -6px; }
+.balance-change > span, .price-change > span { margin-right: 4px; }
+.price-change { margin-top: -3px; min-height: 1.25rem; color: var(--faint); font-size: 0.875rem; line-height: 1.25rem; }
+
+.chart { position: relative; display: block; width: 100%; height: 122px; margin-top: 21px; touch-action: pan-y; cursor: crosshair; border-radius: var(--tile); transition: color var(--fade); }
+.chart.flat { color: var(--faint); }
+.chart svg { display: block; overflow: visible; }
+.chart path { fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke: currentColor; }
+.chart .chart-area { stroke: none; }
+.chart .chart-rest { stroke: none; }
+.chart[data-reading] .chart-rest { stroke: var(--track); }
+.chart[data-reading] .chart-area { opacity: 0; }
+.chart:not([data-ready]) .chart-dot { opacity: 0; }
+.chart-dot { position: absolute; top: -5px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.chart[data-reading] .chart-dot:not(.reading) { opacity: 0; }
+.chart-dot.reading { background: var(--ink); }
+.chart-hair { position: absolute; top: 0; left: -0.75px; width: 1.5px; height: 100%; background: var(--track); }
+.chart-failed { display: grid; place-items: center; color: var(--dim); font-size: 0.9375rem; text-align: center; cursor: pointer; }
+
+.ranges { display: flex; justify-content: space-between; margin-top: 10px; }
+.ranges .segment { width: 44px; min-height: 44px; font-size: 0.9375rem; line-height: 1.25rem; }
+.ranges .segment-tile { inset: 7px 0; border-radius: 10px; }
+
+.doors { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; margin-top: 18px; }
+.door { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 0.875rem; line-height: 1.25rem; }
+.door-face { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--white); }
+.door[data-main] .door-face { background: var(--yellow); }
+
+.open-turn { display: block; width: 100%; min-height: 45px; margin-top: 16px; padding: 6px 16px; border-radius: 14px; background: var(--white); font-size: 1rem; line-height: 1.375rem; }
+.turn-label { font-weight: 500; display: flex; align-items: center; justify-content: center; gap: 4px; }
+
+.activity-title { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0; margin-top: 2px; }
+.activity { --ring: var(--surface); }
+.activity-none { padding: 12px 0; color: var(--dim); font-size: 1rem; line-height: 1.375rem; }
+.activity + .open-turn { margin-top: 2px; margin-bottom: 19px; }
+
+.first { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; padding: 36px 24px 24px; border-radius: 36px; background: var(--surface); text-align: center; }
+.first-title { margin-top: 18px; font-size: 1.25rem; line-height: 1.625rem; font-weight: 600; letter-spacing: -0.01em; }
+.first-text { max-width: 22rem; margin: 12px 0 16px; color: var(--dim); font-size: 0.9375rem; line-height: 1.375rem; text-wrap: balance; }
+.failed { margin-top: 32px; }
+
+/* Money on its way. Behind is ink, now is yellow, and the rest waits. */
+.moves { display: grid; gap: 8px; margin-top: 12px; }
+.move { display: block; width: 100%; padding: 14px 14px 16px 12px; border-radius: 22px; background: var(--surface); touch-action: pan-y; }
+.move:not(:disabled):active { scale: 0.98; }
+.move-line { display: flex; align-items: center; gap: 12px; }
+.move-line > .icon { color: var(--dim); }
+.move-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--white); transition: background-color var(--fade); }
+.move-mark[data-status="done"] { background: var(--yellow); }
+.move-words { flex: 1; min-width: 0; display: flex; flex-direction: column; color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; text-wrap: pretty; }
+.move-words b { color: var(--ink); font-size: 1rem; line-height: 1.375rem; font-weight: 500; overflow-wrap: anywhere; }
+.move-steps { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; margin-top: 12px; padding-left: 2px; }
+.move-steps:empty { display: none; }
+.move-steps span { height: 5px; border-radius: 3px; background: var(--track); transition: background-color var(--fade); }
+.move-steps span[data-state="done"] { background: var(--ink); }
+.move-steps span[data-state="now"] { background: var(--yellow); }
+.unlisted { margin: 14px 4px 0; color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; text-wrap: pretty; }
+
+.waiting { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 68px; margin-top: 12px; padding: 8px 14px 8px 12px; border-radius: 22px; background: var(--surface); }
+.waiting .coin-icon { flex: none; width: 40px; height: 40px; }
+.waiting-words { flex: 1; min-width: 0; display: flex; flex-direction: column; color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; }
+.waiting-words b { color: var(--ink); font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+
+.bone { display: block; height: 14px; border-radius: 7px; background: var(--surface); }
+.bone-total { width: 276px; max-width: 100%; height: 54px; margin-top: 10px; border-radius: var(--inner); }
+.bone-change { width: 126px; margin-top: 12px; }
+.bone-row { display: flex; align-items: center; gap: 14px; min-height: 64px; }
+.bone-icon { width: 44px; height: 44px; border-radius: 50%; }
+.bone-pair { flex: 1; display: grid; gap: 9px; }
+.bone-pair.end { flex: none; justify-items: end; }
+@media (prefers-reduced-motion: no-preference) {
+  .bone { animation: breathe 1.6s ease-in-out infinite alternate; }
+}
+@keyframes breathe { from { opacity: 1; } to { opacity: 0.55; } }

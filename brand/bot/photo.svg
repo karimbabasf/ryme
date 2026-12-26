@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <g id="cube">
+      <path fill="#ffe169" d="m16.75 0 16.2 9.3-16.2 9.3L.55 9.3Z"/>
+      <path fill="#ffd028" d="m0 10.6 16 9.2v18L0 28.5Z"/>
+      <path fill="#f2b705" d="m33.5 10.6-16 9.2v18l16-9.3Z"/>
+    </g>
+  </defs>
+  <rect width="1024" height="1024" fill="#0b0b0c"/>
+  <g transform="translate(512 496) scale(1.08) translate(-512 -472)">
+    <use xlink:href="#cube" transform="translate(378 190) scale(8)"/>
+    <use xlink:href="#cube" transform="translate(229 449) scale(8)"/>
+    <use xlink:href="#cube" transform="translate(527 449) scale(8)"/>
+  </g>
+</svg>

@@ -1,0 +1,33 @@
+name: Packages
+
+# Asks OSV once a week whether a package Ryme is built with has a known hole. What can't bite here is in osv-scanner.toml, with the reason.
+on:
+  schedule:
+    - cron: "41 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "telegram/package-lock.json"
+      - "server/deno.lock"
+      - "osv-scanner.toml"
+      - ".github/workflows/packages.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  scan:
+    name: No package with a known hole
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The scanner can't read deno.lock, so the server's npm packages are written down in the form it takes.
+      - run: >-
+          jq '{results: [{packages: [(.npm // {}) | keys[] | capture("^(?<name>@?[^@]+)@(?<version>[^_]+)") | {package: {name, version, ecosystem: "npm"}}]}]}'
+          server/deno.lock > server-packages.json
+      - uses: docker://ghcr.io/google/osv-scanner-action@sha256:3fa25659351c9a5527b30d73b6f3c2ee0bcac106d6220948211d87379d08f243 # v2.7.1
+        with:
+          args: scan source --config=osv-scanner.toml --lockfile=telegram/package-lock.json --lockfile=osv-scanner:server-packages.json

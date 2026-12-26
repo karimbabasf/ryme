@@ -1,0 +1,176 @@
+[
+  {
+    "symbol": "BTC", "name": "Bitcoin", "alsoCalled": ["XBT"], "market": "BTC", "receives": "nep141:nbtc.bridge.near",
+    "assets": [
+      { "id": "nep141:btc.omft.near", "network": "btc", "decimals": 8, "arrives": "1cs_v1:btc:native:coin", "credits": "nep141:nbtc.bridge.near" },
+      { "id": "nep141:nbtc.bridge.near", "network": "near", "decimals": 8, "internal": true }
+    ]
+  },
+  {
+    "symbol": "ETH", "name": "Ethereum", "alsoCalled": ["Ether"], "market": "ETH", "receives": "nep141:eth.omft.near",
+    "assets": [
+      { "id": "nep141:eth.omft.near", "network": "eth", "decimals": 18 },
+      { "id": "nep141:base.omft.near", "network": "base", "decimals": 18 },
+      { "id": "nep141:arb.omft.near", "network": "arb", "decimals": 18 },
+      { "id": "nep245:v2_1.omni.hot.tg:10_11111111111111111111", "network": "op", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "SOL", "name": "Solana", "market": "SOL", "receives": "nep141:sol.omft.near",
+    "assets": [
+      { "id": "nep141:sol.omft.near", "network": "sol", "decimals": 9 }
+    ]
+  },
+  {
+    "symbol": "NEAR", "name": "NEAR", "market": "NEAR", "receives": "nep141:wrap.near",
+    "assets": [
+      { "id": "nep141:wrap.near", "network": "near", "decimals": 24 }
+    ]
+  },
+  {
+    "symbol": "USDC", "name": "USD Coin", "alsoCalled": ["Dollar", "Circle"], "dollarPair": "USDCUSD", "receives": "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1",
+    "assets": [
+      { "id": "nep141:eth-0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48.omft.near", "network": "eth", "decimals": 6 },
+      { "id": "nep141:sol-5ce3bf3a31af18be40ba30f721101b4341690186.omft.near", "network": "sol", "decimals": 6 },
+      { "id": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near", "network": "base", "decimals": 6 },
+      { "id": "nep141:arb-0xaf88d065e77c8cc2239327c5edb3a432268e5831.omft.near", "network": "arb", "decimals": 6 },
+      { "id": "nep141:pol-0x3c499c542cef5e3811e1192ce70d8cc03d5c3359.omdep.near", "network": "pol", "decimals": 6 },
+      { "id": "nep245:v2_1.omni.hot.tg:10_A2ewyUyDp6qsue1jqZsGypkCxRJ", "network": "op", "decimals": 6 },
+      { "id": "nep141:avax-0xb97ef9ef8734c71904d8002f8b6bc66dd9c48a6e.omdep.near", "network": "avax", "decimals": 6 },
+      { "id": "nep141:bnb-0x8ac76a51cc950d9822d68b83fe1ad97b32cd580d.omdep.near", "network": "bsc", "decimals": 18 },
+      { "id": "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1", "network": "near", "decimals": 6 },
+      { "id": "nep141:sui-c1b81ecaf27933252d31a963bc5e9458f13c18ce.omft.near", "network": "sui", "decimals": 6 },
+      { "id": "nep141:aptos-34ee497f210c5a511e8d5b53bc56d75b63612bb5.omft.near", "network": "aptos", "decimals": 6 }
+    ]
+  },
+  {
+    "symbol": "USDT", "name": "Tether", "alsoCalled": ["Dollar"], "dollarPair": "USDTUSD", "receives": "nep141:usdt.tether-token.near",
+    "assets": [
+      { "id": "nep141:eth-0xdac17f958d2ee523a2206206994597c13d831ec7.omft.near", "network": "eth", "decimals": 6 },
+      { "id": "nep141:tron-d28a265909efecdcee7c5028585214ea0b96f015.omft.near", "network": "tron", "decimals": 6 },
+      { "id": "nep141:sol-c800a4bd850783ccb82c2b2c7e84175443606352.omft.near", "network": "sol", "decimals": 6 },
+      { "id": "nep141:bnb-0x55d398326f99059ff775485246999027b3197955.omdep.near", "network": "bsc", "decimals": 18 },
+      { "id": "nep141:arb-0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9.omft.near", "network": "arb", "decimals": 6 },
+      { "id": "nep141:pol-0xc2132d05d31c914a87c6611c10748aeb04b58e8f.omdep.near", "network": "pol", "decimals": 6 },
+      { "id": "nep245:v2_1.omni.hot.tg:10_359RPSJVdTxwTJT9TyGssr2rFoWo", "network": "op", "decimals": 6 },
+      { "id": "nep141:avax-0x9702230a8ea53601f5cd2dc00fdbc13d4df4a8c7.omdep.near", "network": "avax", "decimals": 6 },
+      { "id": "nep245:v2_1.omni.hot.tg:1117_3tsdfyziyc7EJbP2aULWSKU4toBaAcN4FdTgfm5W1mC4ouR", "network": "ton", "decimals": 6 },
+      { "id": "nep141:usdt.tether-token.near", "network": "near", "decimals": 6 },
+      { "id": "nep141:aptos-88cb7619440a914fe6400149a12b443c3ac21d59.omft.near", "network": "aptos", "decimals": 6 }
+    ]
+  },
+  {
+    "symbol": "XRP", "name": "XRP", "alsoCalled": ["Ripple"], "market": "XRP", "receives": "nep141:xrp.omft.near",
+    "assets": [
+      { "id": "nep141:xrp.omft.near", "network": "xrp", "decimals": 6 }
+    ]
+  },
+  {
+    "symbol": "BNB", "name": "BNB", "alsoCalled": ["Binance"], "market": "BNB", "receives": "nep141:bnb.omdep.near",
+    "assets": [
+      { "id": "nep141:bnb.omdep.near", "network": "bsc", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "DOGE", "name": "Dogecoin", "market": "DOGE", "receives": "nep141:doge.omft.near",
+    "assets": [
+      { "id": "nep141:doge.omft.near", "network": "doge", "decimals": 8 }
+    ]
+  },
+  {
+    "symbol": "TRX", "name": "Tron", "alsoCalled": ["Tronix"], "market": "TRX", "receives": "nep141:tron.omft.near",
+    "assets": [
+      { "id": "nep141:tron.omft.near", "network": "tron", "decimals": 6 }
+    ]
+  },
+  {
+    "symbol": "ADA", "name": "Cardano", "market": "ADA", "receives": "nep141:cardano.omft.near",
+    "assets": [
+      { "id": "nep141:cardano.omft.near", "network": "cardano", "decimals": 6 }
+    ]
+  },
+  {
+    "symbol": "ZEC", "name": "Zcash", "market": "ZEC", "receives": "nep141:zec.omft.near",
+    "assets": [
+      { "id": "nep141:zec.omft.near", "network": "zec", "decimals": 8 }
+    ]
+  },
+  {
+    "symbol": "LINK", "name": "Chainlink", "market": "LINK", "receives": "nep141:eth-0x514910771af9ca656af840dff83e8264ecf986ca.omft.near",
+    "assets": [
+      { "id": "nep141:eth-0x514910771af9ca656af840dff83e8264ecf986ca.omft.near", "network": "eth", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "XLM", "name": "Stellar", "alsoCalled": ["Lumens"], "market": "XLM", "receives": "nep245:v2_1.omni.hot.tg:1100_111bzQBB5v7AhLyPMDwS8uJgQV24KaAPXtwyVWu2KXbbfQU6NXRCz",
+    "assets": [
+      { "id": "nep245:v2_1.omni.hot.tg:1100_111bzQBB5v7AhLyPMDwS8uJgQV24KaAPXtwyVWu2KXbbfQU6NXRCz", "network": "stellar", "decimals": 7 }
+    ]
+  },
+  {
+    "symbol": "BCH", "name": "Bitcoin Cash", "alsoCalled": ["Bcash"], "market": "BCH", "receives": "nep141:bch.omft.near",
+    "assets": [
+      { "id": "nep141:bch.omft.near", "network": "bch", "decimals": 8 }
+    ]
+  },
+  {
+    "symbol": "LTC", "name": "Litecoin", "market": "LTC", "receives": "nep141:ltc.omft.near",
+    "assets": [
+      { "id": "nep141:ltc.omft.near", "network": "ltc", "decimals": 8 }
+    ]
+  },
+  {
+    "symbol": "SUI", "name": "Sui", "market": "SUI", "receives": "nep141:sui.omft.near",
+    "assets": [
+      { "id": "nep141:sui.omft.near", "network": "sui", "decimals": 9 }
+    ]
+  },
+  {
+    "symbol": "AVAX", "name": "Avalanche", "market": "AVAX", "receives": "nep141:avax.omdep.near",
+    "assets": [
+      { "id": "nep141:avax.omdep.near", "network": "avax", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "GRAM", "name": "Gram", "formerly": "TON", "alsoCalled": ["TON", "Toncoin"], "market": "GRAM", "receives": "nep245:v2_1.omni.hot.tg:1117_",
+    "assets": [
+      { "id": "nep245:v2_1.omni.hot.tg:1117_", "network": "ton", "decimals": 9 }
+    ]
+  },
+  {
+    "symbol": "AAVE", "name": "Aave", "market": "AAVE", "receives": "nep141:eth-0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9.omft.near",
+    "assets": [
+      { "id": "nep141:eth-0x7fc66500c84a76ad7e9c93437bfc5ac33e2ddae9.omft.near", "network": "eth", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "UNI", "name": "Uniswap", "market": "UNI", "receives": "nep141:eth-0x1f9840a85d5af5bf1d1762f925bdaddc4201f984.omft.near",
+    "assets": [
+      { "id": "nep141:eth-0x1f9840a85d5af5bf1d1762f925bdaddc4201f984.omft.near", "network": "eth", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "ARB", "name": "Arbitrum", "market": "ARB", "receives": "nep141:arb-0x912ce59144191c1204e64559fe8253a0e49e6548.omft.near",
+    "assets": [
+      { "id": "nep141:arb-0x912ce59144191c1204e64559fe8253a0e49e6548.omft.near", "network": "arb", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "APT", "name": "Aptos", "market": "APT", "receives": "nep141:aptos.omft.near",
+    "assets": [
+      { "id": "nep141:aptos.omft.near", "network": "aptos", "decimals": 8 }
+    ]
+  },
+  {
+    "symbol": "PEPE", "name": "Pepe", "market": "kPEPE", "marketUnits": 1000, "receives": "nep141:eth-0x6982508145454ce325ddbe47a25d4ec3d2311933.omft.near",
+    "assets": [
+      { "id": "nep141:eth-0x6982508145454ce325ddbe47a25d4ec3d2311933.omft.near", "network": "eth", "decimals": 18 }
+    ]
+  },
+  {
+    "symbol": "SHIB", "name": "Shiba Inu", "market": "kSHIB", "marketUnits": 1000, "receives": "nep141:eth-0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce.omft.near",
+    "assets": [
+      { "id": "nep141:eth-0x95ad61b0a150d79219dcf64e1e6cc01f0b64c4ce.omft.near", "network": "eth", "decimals": 18 }
+    ]
+  }
+]

@@ -1,0 +1,51 @@
+{
+  "about": "The book of moves, held to the same values on every side: the Telegram app (test/book.test.ts), the server (tests/unit/book.test.ts) and the iPhone app. Never change them. docs/book-sync.md says what each one is.",
+  "words": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "seed": "5eb00bbddcf069084889a8ab9155568165f5c453ccb85e70811aaed6f6da5fc19a5ac40b389cd370d086206dec8aa6c43daea6690f20ad3d8d48b2d2ce9e38e4",
+  "account": "5510e2b44cae6eb807e3e0e45d579dda058c274abcba15e5cb84636f5d1ee412",
+  "points": {
+    "secret": "6d3f83cad0d9235ecf78debfd399c6a949cdee50c758e8b263cfdefc0f160d2f",
+    "key": "6ad5627ab0a02d86c267afda9e183cb96022c63e8d69147fa08aa98041571d60"
+  },
+  "book": {
+    "seal": "654bc0d68b5ad7e070d85eba78a3e088d4b48c314e3498d011d7aebb30b2c4cf",
+    "sign": "bc8cd4ee15656f000bf946b4af5aaac05f7bf69bd0223a8b4de3821f01aa09d3",
+    "id": "7facf912391b4aa99a7f0c200f3f55beb83c5990d809c621141861a81bbfddeb"
+  },
+  "sealed": {
+    "id": "3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+    "nonce": "0102030405060708090a0b0c",
+    "boundTo": "ryme book record 1\n3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b",
+    "plain": "{\"id\":\"3f2a9c1e-5b7d-4e8f-9a0b-1c2d3e4f5a6b\",\"account\":\"5510e2b44cae6eb807e3e0e45d579dda058c274abcba15e5cb84636f5d1ee412\",\"kind\":\"swap\",\"date\":1797665415000,\"out\":{\"symbol\":\"USDC\",\"amount\":{\"units\":\"10000000\",\"scale\":6}},\"into\":{\"symbol\":\"ETH\",\"amount\":{\"units\":\"4990000000000000\",\"scale\":18}},\"atLeast\":{\"units\":\"4965050000000000\",\"scale\":18},\"legs\":[{\"address\":\"8d8b2f1c4a6e3b5d7f9a0c2e4b6d8f1a3c5e7b9d0f2a4c6e8b1d3f5a7c9e0b2d\",\"out\":{\"units\":\"10000000\",\"scale\":6},\"into\":{\"units\":\"4990000000000000\",\"scale\":18},\"atLeast\":{\"units\":\"4965050000000000\",\"scale\":18},\"closes\":1797751815000,\"state\":\"moving\",\"receipt\":\"a3f1quote-signature-of-1click\",\"nonce\":\"Vj7mYQ2uZ8kXrT5pLw9aN3cE6hB1dF4gS0iK2oM7qU=\",\"deadline\":1797665595000,\"cameAs\":[\"5yNq8mHk3xGv\"]}],\"isUntold\":true,\"card\":\"7c1e0a52-9d44-4b1f-8e2a-6f3b5c7d9e11\",\"rev\":2}",
+    "blob": "AQECAwQFBgcICQoLDOk3WF44R7f44YQvqZbktz9szArFMTnEpRC+qaGgyggML2D7Tl/tiG1yaAYs+KmtP/RByp4Y4puXbmb3Hkc9YqEfNk4Nki5NdCIYmfwG95VtujISFdifVFTH0dIvsS264FwjiwdwrtNmOPMX9RI3MxfuEsDR06F+C7g19/z8MkiPnhYrUcXLkwItsOLhlN3qG2N4gEor8HZedIDNlXK3/yYawScWguianz4qxJvBHn8ezq3bV0Lz1J+v5McXhExIVpGC7yrhwt/r16idO19K6VFzkhkxUkI4OUZctSQYTztMOYvo1vYePoGFlLjSpKDHQFW+sa4nU1uACu5E+1HMjAaFdR0kKzWM4zz+eUmEolbIogiIbZQwIZKPv7HJtKNu0+++hzQzT+SKD3Znl0TamJ+GtZZi2Iid46SgMXmr9XyG+0J6co7I3zcO9HKD9IAGMmDdAM0Wr6dpbtsM3nYq7KMXeSHiX7ZSy0KoFjV3MIojS4p2PvKtgHnTYdT7CjIre04QMmvJeud76acTci9CQq1PztG7HqFMDe6+vCzIT/y0U3YoDDPzE8MQflCHiYlvm6xpJxAMEa66n4ujyUN5q5flGN6bX9KaEKrVsY0C0NE6OVIW3qreYcBeyk1MfgG/UnPuz19rJ8YVCvXkLklpoSV5Pf4ZYlq/PdZMNHYqO9DA1RsBtP58shaz1Y6/gs1b40BYu2AoXwPZeNlhll/hxeDAjxm3gbbm9vc88zhnHCRRV9649XOq+yvv1V78i6GgvoD+vtpz6URPJjHlUiTLoxkkevRVZp6YhgXgNssk3ywWeA8+1zNnTID9bnOzkd9lUqXWJj5Hp4KyJ7tptZ/X9BvJYVTFHLCrA3sPu+7yGO4UPcukBkch33tpgTdNh+XPBFh6HtX2Xl+7XVfPb6t/2vOcR+WF3gNCs6hBUXUlKP233mDwxCB3ctOhQ6RGyLOuhyXf32lN4m1pdewYhrYxgCAsofr3Ioc99BplrdyA/8Z6A3/DzBHMf6gPa/1iMoxAb3zYvWB8hjgwxnrN570UXLoqZtjrpyWoYS7doJ5KD0CE1lF/sCukwwOinlQx60FWOoj9iQFRnN9zwLvPVDRfRxYSJaU0GumZ"
+  },
+  "request": {
+    "path": "/book/since",
+    "body": "{\"book\":\"7facf912391b4aa99a7f0c200f3f55beb83c5990d809c621141861a81bbfddeb\",\"code\":\"AAAAAZQ2mTpJ2Xc8b0RkM2E1NmI3YzhkOWUwZjFhMmIzYzRkNQ==\",\"cursor\":\"0\"}",
+    "text": "Ryme book request\n/book/since\nfb80203e4cf82f081878bee79728ffa466c3f242896ebf1b4a7b4472d5c3a7ac",
+    "signature": "dWZ8E3qj54O4t76fWO+OmtGy6GCxfBLJBmemM2QqHK4aGdmzgQN4qlZ/bR63q83MioDkvSjAKESrJmVMLVh8Aw=="
+  },
+  "merge": {
+    "about": "One leg of a move as this device has it (mine) and as the device that made it wrote it later (theirs): the state that is kept.",
+    "legs": [
+      ["checking", "moving", "moving"],
+      ["moving", "checking", "moving"],
+      ["moving", "done", "done"],
+      ["done", "moving", "done"],
+      ["done", "checking", "done"],
+      ["returned", "moving", "returned"],
+      ["neverLeft", "checking", "neverLeft"],
+      ["done", "returned", "done"],
+      ["returned", "done", "returned"],
+      ["held", "moving", "moving"],
+      ["moving", "held", "held"],
+      ["waiting", "expired", "expired"],
+      ["expired", "waiting", "expired"],
+      ["expired", "moving", "moving"],
+      ["short", "waiting", "short"],
+      ["short", "moving", "moving"],
+      ["checking", "neverLeft", "neverLeft"],
+      ["held", "returned", "returned"]
+    ]
+  }
+}

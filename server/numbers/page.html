@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; font-src 'self' data:; img-src data:; connect-src 'self' https: http://127.0.0.1:57321; base-uri 'none'; form-action 'none'">
+<title>Ryme numbers</title>
+<style>
+/* The question: is Ryme growing, and is the money right? People are ink, money is green, only trouble is red. Ryme's own look: white ground, one
+   grey step for a card, no lines. */
+@font-face { font-family: Geist; src: url(geist.woff2) format("woff2"); font-weight: 100 900; font-display: swap }
+:root {
+  --ground: #fff; --card: #f4f4f5; --well: #e6e6ea; --top: #fff; --ink: #0b0b0c; --dim: #63636a; --before: #b4b4bb; --yellow: #ffd93d;
+  --money: #12804a; --bad: #c8261a; --shadow: 0 10px 30px -8px rgb(0 0 0 / .22)
+}
+* { box-sizing: border-box; margin: 0 }
+html { -webkit-text-size-adjust: 100% }
+body { font: 400 14px/1.45 Geist, sans-serif; color: var(--ink); background: var(--ground); font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased }
+button, input { font: inherit; color: inherit; border: 0; background: none }
+button { cursor: pointer }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px }
+h1 { font-size: 22px; font-weight: 600; letter-spacing: -.01em }
+h2 { font-size: 15px; font-weight: 500 }
+h2 { white-space: pre-wrap }
+.dim { color: var(--dim) } .bad { color: var(--bad) } .good { color: var(--money) } .right { text-align: right }
+main { max-width: 1400px; margin: 0 auto; padding: 28px 32px 64px }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 20px }
+header .space { flex: 1 }
+.picks { display: flex; padding: 4px; gap: 2px; background: var(--card); border-radius: 14px }
+.picks button { white-space: nowrap; padding: 7px 14px; border-radius: 10px; color: var(--dim); transition: background .16s, color .16s }
+.picks button[aria-pressed=true] { background: var(--yellow); color: var(--ink); font-weight: 500 }
+.card .picks { background: var(--well); border-radius: 12px } .card .picks button { padding: 5px 11px; font-size: 13px; border-radius: 9px }
+.card .picks button[aria-pressed=true] { background: var(--top) }
+.quiet { padding: 8px 14px; border-radius: 12px; background: var(--card) } .quiet:hover { background: var(--well) }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; transition: opacity .18s }
+.grid.old { opacity: .42 }
+.card { background: var(--card); border-radius: 20px; padding: 18px 20px 20px; grid-column: span 4; min-width: 0; display: flex; flex-direction: column }
+.stack { display: grid; gap: 14px; grid-template-rows: auto 1fr; min-width: 0 }
+.s2 { grid-column: span 2 } .s4 { grid-column: span 4 } .s6 { grid-column: span 6 } .s8 { grid-column: span 8 } .s12 { grid-column: span 12 }
+.head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; min-height: 32px }
+.s6 .head { min-height: 37px }
+.big { font-size: 30px; line-height: 1.15; font-weight: 500; letter-spacing: -.025em; margin: 8px 0 4px }
+.small { font-size: 13px }
+svg { display: block; width: 100%; overflow: visible } svg text { font-size: 12px; fill: var(--dim) }
+.rows { display: grid; gap: 12px }
+.row { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline }
+.row .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.track { grid-column: 1 / -1; height: 6px; border-radius: 3px; background: var(--well); overflow: hidden } .track i { display: block; height: 100%; border-radius: 3px; background: var(--ink); min-width: 3px }
+.track.money i { background: var(--money) } .track.trouble i { background: var(--bad) }
+.heat { display: grid; gap: 4px; align-items: center; font-size: 12px; overflow-x: auto }
+.heat b { font-weight: 400; height: 30px; display: grid; place-items: center; border-radius: 8px; min-width: 30px }
+.heat .label { white-space: nowrap; padding-right: 10px; color: var(--dim) } .heat .none { background: none }
+.tip { position: fixed; z-index: 9; pointer-events: none; background: var(--ink); color: #fff; border-radius: 12px; padding: 9px 12px; font-size: 13px; box-shadow: var(--shadow); opacity: 0; transition: opacity .12s; max-width: 260px }
+.tip.on { opacity: 1 } .tip strong { display: block; font-weight: 500; font-size: 16px; margin: 1px 0 } .tip span { opacity: .72; display: block }
+.none-yet { color: var(--dim); display: grid; place-items: center; flex: 1; min-height: 120px; text-align: center; padding: 0 12px }
+.wait i { display: block; border-radius: 10px; background: var(--well); animation: wait 1.4s ease-in-out infinite alternate } @keyframes wait { to { opacity: .45 } }
+.note { border-radius: 16px; padding: 12px 16px; background: #fdeceb; color: #8f1a11; margin-bottom: 14px; display: flex; gap: 12px; align-items: center; justify-content: space-between } .note button { font-weight: 500; text-decoration: underline; text-underline-offset: 3px }
+.login { min-height: 100svh; display: grid; place-items: center; padding: 24px } .login form { width: min(360px, 100%); display: grid; gap: 10px } .login h1 { font-size: 30px; margin-bottom: 10px }
+.login input { background: var(--card); border-radius: 14px; padding: 14px 16px; font-size: 16px; width: 100% } .login input::placeholder { color: var(--dim) }
+.login .go { background: var(--yellow); border-radius: 14px; padding: 14px; font-weight: 600; font-size: 16px; margin-top: 4px } .login .go:hover { background: #f5cb24 } .login .go[disabled] { background: var(--well); cursor: default }
+details { margin-top: 14px; background: var(--card); border-radius: 20px } summary { padding: 16px 20px; cursor: pointer; font-weight: 500; font-size: 15px }
+.scroll { overflow-x: auto; padding: 0 20px 18px; max-height: 420px } table { border-collapse: collapse; width: 100%; white-space: nowrap } th { font-weight: 400; color: var(--dim); position: sticky; top: 0; background: var(--card) } th, td { padding: 6px 0 6px 18px; text-align: right } th:first-child, td:first-child { text-align: left; padding-left: 0 }
+[hidden] { display: none !important }
+@media (max-width: 1100px) { .head { flex-wrap: wrap } .card { grid-column: span 6 } .s2 { grid-column: span 4 } .s8, .s12, .broad { grid-column: span 12 } .stack { grid-column: span 12; grid-template: none / 1fr 1fr } }
+@media (max-width: 700px) {
+  main { padding: 18px 16px 48px } .grid { gap: 10px } .card, .s6, .s8 { grid-column: span 12 } .stack { grid-template: none / 1fr; gap: 10px } .s2 { grid-column: span 6; padding: 14px 16px 16px } .big { font-size: 25px }
+  header .space { display: none } header .quiet { margin-left: auto } header .picks { order: 9; width: 100% } header .picks button { flex: 1; padding: 9px 4px }
+}
+@media (prefers-reduced-motion: reduce) { *, .wait i { animation: none; transition: none } }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="tip" id="tip" role="status"></div>
+<script>
+"use strict"
+const app = document.getElementById("app"), tip = document.getElementById("tip")
+let place = null, range = 30, which = "both", shows = "day", kept = "active", last = null, came = 0, trouble = ""
+
+// Everything that comes from outside goes in as text, never as markup.
+function el(tag, set = {}, ...inside) {
+  const isSvg = ["svg", "path", "rect", "line", "text", "circle", "g"].includes(tag), made = isSvg ? document.createElementNS("http://www.w3.org/2000/svg", tag) : document.createElement(tag)
+  for (const [name, value] of Object.entries(set)) name.startsWith("on") ? made.addEventListener(name.slice(2), value) : value !== null && value !== false && made.setAttribute(name, value)
+  made.append(...inside.flat(Infinity).filter((one) => one !== null && one !== undefined && one !== false))
+  return made
+}
+const whole = (n) => n.toLocaleString("en-US"), percent = (share, places = 0) => share > 0 && share < .001 ? "<0.1%" : (share * 100).toFixed(share > 0 && share < .1 ? 1 : places) + "%"
+const money = (n) => n >= 1e6 ? "$" + (n / 1e6).toFixed(2) + "M" : n >= 1e4 ? "$" + (n / 1e3).toFixed(1) + "k" : "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+const short = (n, isMoney) => (isMoney ? "$" : "") + (n >= 1e6 ? +(n / 1e6).toFixed(1) + "M" : n >= 1e3 ? +(n / 1e3).toFixed(1) + "k" : +n.toFixed(n < 10 && isMoney ? 2 : 0))
+const day = (text) => new Date(text + "T00:00:00Z").toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })
+const sum = (rows, name) => rows.reduce((total, row) => total + Number(row[name]), 0)
+
+// MARK: the login. It lives as long as this tab and goes nowhere but to the server.
+const session = { get: () => JSON.parse(sessionStorage.getItem("ryme") ?? "null"), set: (value) => value ? sessionStorage.setItem("ryme", JSON.stringify(value)) : sessionStorage.removeItem("ryme") }
+async function token(grant, body) {
+  const answer = await fetch(`${place.server}/auth/v1/token?grant_type=${grant}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: place.publicKey }, body: JSON.stringify(body) })
+  const said = await answer.json().catch(() => ({}))
+  if (!answer.ok) throw new Error(answer.status === 429 ? "Too many tries. Wait a few minutes." : answer.status < 500 ? "That address and password don't fit." : "The server didn't answer. Try again.")
+  session.set({ access: said.access_token, refresh: said.refresh_token, until: Date.now() + said.expires_in * 1000 })
+}
+async function ask() {
+  let mine = session.get()
+  if (mine && mine.until - Date.now() < 60_000) {
+    await token("refresh_token", { refresh_token: mine.refresh }).catch(() => session.set(null))
+    mine = session.get()
+  }
+  if (!mine) throw "login"
+  const answer = await fetch(`${place.server}/functions/v1/numbers?days=${range}${which === "both" ? "" : "&place=" + which}`, { headers: { Authorization: "Bearer " + mine.access } })
+  if (answer.status === 401) { session.set(null); throw "login" }
+  if (answer.status === 403) { session.set(null); throw "This login may not see the numbers." }
+  if (!answer.ok) throw "The server didn't answer."
+  return answer.json()
+}
+
+function login(note = "") {
+  const email = el("input", { type: "email", placeholder: "Email", autocomplete: "username", required: "", "aria-label": "Email" })
+  const password = el("input", { type: "password", placeholder: "Password", autocomplete: "current-password", required: "", "aria-label": "Password" })
+  const go = el("button", { class: "go" }, "Log in"), words = el("p", { class: "bad", role: "alert" }, note)
+  const form = el("form", { onsubmit: async (event) => {
+    event.preventDefault()
+    ;[go.disabled, go.textContent, words.textContent] = [true, "One moment", ""]
+    try { await token("password", { email: email.value, password: password.value }); waiting(); load() } catch (problem) {
+      words.textContent = problem instanceof TypeError ? "No connection to the server." : problem.message
+      ;[go.disabled, go.textContent] = [false, "Log in"]
+    }
+  } }, el("h1", {}, "Ryme numbers"), email, password, go, words)
+  app.replaceChildren(el("div", { class: "login" }, form))
+  email.focus()
+}
+
+async function load() {
+  document.querySelector(".grid")?.classList.add("old")
+  const asked = range + which
+  try {
+    const fresh = await ask()
+    if (asked !== range + which) return // Another range was picked in the meantime, and its answer is on the way.
+    ;[last, came, trouble] = [{ ...fresh, asked }, Date.now(), ""]
+  } catch (problem) {
+    if (problem === "login") { last = null; return login(came ? "Your login ran out." : "") }
+    trouble = typeof problem === "string" ? problem : "No connection to the server."
+    if (!session.get()) { last = null; return login(trouble) }
+  }
+  draw()
+}
+
+// MARK: the parts
+const picks = (label, all, now, pick) => el("div", { class: "picks", role: "group", "aria-label": label }, all.map(([value, words]) => el("button", { type: "button", "aria-pressed": String(value === now), onclick: () => pick(value) }, words)))
+const card = (size, title, extra, ...inside) => el("section", { class: "card " + size }, title && el("div", { class: "head" }, el("h2", {}, title), extra), ...inside)
+const none = (words) => el("div", { class: "none-yet" }, words)
+
+/** One baseline for every number: the same stretch of days before. Under five it only says what it was. */
+function change(now, before, { isBad = false, isPlain = false, show = whole } = {}) {
+  if (before === null) return el("div", { class: "small dim" }, "\u00a0")
+  if (before === now) return el("div", { class: "small dim" }, "same as before")
+  if (before < 5 || isPlain) return el("div", { class: "small dim" }, "was " + show(before))
+  const share = now / before - 1, isUp = share > 0
+  return el("div", { class: "small" }, el("span", { class: isUp === !isBad ? "good" : "bad" }, (isUp ? "\u2191 " : "\u2193 ") + percent(Math.abs(share))), el("span", { class: "dim" }, " was " + show(before)))
+}
+const tile = (title, value, under) => card("s2", null, null, el("h2", { class: "dim" }, title), el("div", { class: "big" }, value), under)
+
+function point(event, words) {
+  tip.replaceChildren(...words)
+  tip.classList.add("on")
+  const box = tip.getBoundingClientRect(), x = Math.min(innerWidth - box.width - 10, Math.max(10, event.clientX - box.width / 2)), above = event.clientY - box.height - 16
+  Object.assign(tip.style, { left: x + "px", top: (above < 8 ? event.clientY + 18 : above) + "px" })
+}
+const unpoint = () => tip.classList.remove("on")
+const said = (title, value, ...more) => [el("span", {}, title), el("strong", {}, value), ...more.map((line) => el("span", {}, line))]
+
+function ticks(most) {
+  const raw = most / 3, power = 10 ** Math.floor(Math.log10(raw || 1)), step = [1, 2, 2.5, 5, 10].map((n) => n * power).find((n) => n >= raw) ?? 1
+  return [1, 2, 3].map((n) => n * step).filter((n) => n - step < most || n === step)
+}
+
+/** A line or bars over the days, drawn for the width it really has. `before` is the same stretch earlier, in grey. */
+function plot(rows, read, { before, isMoney = false, bars = false, color = "var(--ink)", height = 220, words }) {
+  const box = el("div", {}), values = rows.map(read), old = before?.map(read) ?? []
+  const paint = () => {
+    const width = box.clientWidth
+    if (!width) return
+    const marks = ticks(Math.max(...values, ...old, bars ? 0 : 1, 1e-9)), top = Math.max(marks.at(-1), ...values, ...old), left = 44, low = height - 24, wide = width - left
+    const x = (at) => left + (bars ? (at + .5) * wide / rows.length : rows.length > 1 ? at * (wide - 6) / (rows.length - 1) : wide / 2), y = (value) => low - value / top * (low - 10)
+    const line = (list) => list.map((value, at) => `${at ? "L" : "M"}${x(at).toFixed(1)} ${y(value).toFixed(1)}`).join("")
+    const spot = el("g", { visibility: "hidden" }), gap = Math.max(1, Math.ceil(rows.length / Math.max(2, Math.floor(width / 110))))
+    const slot = wide / rows.length, thick = Math.max(2, Math.min(26, slot - Math.max(2, slot * .28)))
+    const svg = el("svg", { height, viewBox: `0 0 ${width} ${height}`, role: "img", "aria-label": words.label },
+      marks.map((mark) => [el("line", { x1: left, x2: width, y1: y(mark), y2: y(mark), stroke: "var(--well)" }), el("text", { x: left - 8, y: y(mark) + 4, "text-anchor": "end" }, short(mark, isMoney))]),
+      rows.map((row, at) => at % gap === 0 && el("text", { x: x(at), y: height - 4, "text-anchor": bars ? "middle" : at ? "middle" : "start" }, day(row.day))),
+      bars ? values.map((value, at) => value > 0 && el("path", { d: pillar(x(at) - thick / 2, y(value), thick, low - y(value)), fill: color, class: "bar" }))
+        : [old.length > 0 && el("path", { d: line(old), fill: "none", stroke: "var(--before)", "stroke-width": 1.5, "stroke-dasharray": "3 4", "stroke-linecap": "round" }), el("path", { d: line(values), fill: "none", stroke: color, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }),
+          el("circle", { cx: x(rows.length - 1), cy: y(values.at(-1)), r: 4, fill: color, stroke: "var(--card)", "stroke-width": 2 })],
+      spot)
+    const over = (event) => {
+      const at = Math.max(0, Math.min(rows.length - 1, bars ? Math.floor((event.clientX - svg.getBoundingClientRect().left - left) / slot) : Math.round((event.clientX - svg.getBoundingClientRect().left - left) / (wide - 6) * (rows.length - 1))))
+      spot.setAttribute("visibility", "visible")
+      spot.replaceChildren(...(bars ? [el("rect", { x: x(at) - slot / 2, y: 0, width: slot, height: low, fill: "rgb(0 0 0 / .05)", rx: 6 })]
+        : [el("line", { x1: x(at), x2: x(at), y1: 4, y2: low, stroke: "var(--ink)", "stroke-opacity": .25 }), el("circle", { cx: x(at), cy: y(values[at]), r: 5, fill: color, stroke: "var(--card)", "stroke-width": 2 })]))
+      point(event, words.tip(rows[at], before?.[at]))
+    }
+    svg.addEventListener("pointermove", over); svg.addEventListener("pointerdown", over)
+    svg.addEventListener("pointerleave", () => { spot.setAttribute("visibility", "hidden"); unpoint() })
+    box.replaceChildren(svg)
+  }
+  new ResizeObserver(paint).observe(box)
+  return box
+}
+/** Round on top, flat on its foot. */
+function pillar(x, y, width, height) {
+  const round = Math.min(4, width / 2, height)
+  return `M${x} ${y + height}V${y + round}Q${x} ${y} ${x + round} ${y}H${x + width - round}Q${x + width} ${y} ${x + width} ${y + round}V${y + height}Z`
+}
+
+/** Over three months a bar is a week. */
+function grouped(rows) {
+  if (rows.length <= 90) return rows
+  const weeks = []
+  for (let at = rows.length; at > 0; at -= 7) weeks.unshift(rows.slice(Math.max(0, at - 7), at))
+  return weeks.map((week) => Object.fromEntries(Object.keys(week[0]).map((name) => [name, name === "day" ? week[0].day : sum(week, name)])))
+}
+const ranked = (rows, kind) => {
+  const most = Math.max(...rows.map((row) => row.size), 1e-9)
+  return el("div", { class: "rows" }, rows.map((row) => el("div", { class: "row" }, el("span", { class: "name", title: row.name }, row.name), el("span", {}, row.value, el("span", { class: "dim" }, row.more ? "  " + row.more : "")), el("div", { class: "track " + kind }, el("i", { style: `width:${row.size / most * 100}%` })))))
+}
+
+function funnel(all) {
+  const steps = [["Made", all.created], ["Got money in", all.funded], ["First swap", all.swapped]]
+  return all.created === 0 ? none("No wallets yet.") : el("div", { class: "rows", style: "flex:1;align-content:space-evenly" }, steps.map(([name, count], at) => el("div", { class: "row", style: "row-gap:8px" },
+    el("span", {}, name), el("span", {}, whole(count), at > 0 && el("span", { class: "dim" }, "  " + percent(count / all.created))), el("div", { class: "track", style: "height:20px;border-radius:10px" }, el("i", { style: `width:${count / all.created * 100}%;border-radius:10px` })))))
+}
+
+function retention(every) {
+  const rows = every.filter((row) => row.weeks > 1)
+  if (rows.length === 0) return none("A week after the first wallets this fills up.")
+  const wide = Math.max(...rows.map((row) => row.weeks)) - 1, cells = [el("span", { class: "label" }, "Week of"), el("span", { class: "label right" }, "Made")]
+  for (let at = 1; at <= wide; at++) cells.push(el("b", { class: "dim" }, String(at)))
+  for (const row of rows) {
+    cells.push(el("span", { class: "label" }, day(row.week)), el("span", { class: "label right" }, whole(row.size)))
+    for (let at = 1; at <= wide; at++) {
+      if (at >= row.weeks) { cells.push(el("b", { class: "none" })); continue }
+      const count = row[kept][at] ?? 0, share = count / row.size
+      cells.push(el("b", { style: `background:rgb(11 11 12 / ${(share * .85).toFixed(3)});color:${share > .5 ? "#fff" : "var(--ink)"}`, onpointermove: (event) => point(event, said(`Made the week of ${day(row.week)}, week ${at}`, percent(share), `${whole(count)} of ${whole(row.size)}`)), onpointerleave: unpoint }, Math.round(share * 100)))
+    }
+  }
+  return el("div", { class: "heat", style: `grid-template-columns:auto auto repeat(${wide}, minmax(30px, 1fr))` }, cells)
+}
+
+function feeCheck({ all, account }) {
+  // One account takes the fees of both apps.
+  if (which !== "both") return el("div", { class: "rows", style: "gap:18px" }, el("div", { class: "row" }, el("span", {}, "Recounted from every swap"), el("span", { style: "font-size:20px;font-weight:500;letter-spacing:-.02em" }, money(all.fees)), el("span", { class: "dim small", style: "grid-column:1/-1" }, "The account holds the fees of both apps, so it is compared under Both.")))
+  const line = (name, value, more) => el("div", { class: "row" }, el("span", {}, name), el("span", { style: "font-size:20px;font-weight:500;letter-spacing:-.02em" }, value), more && el("span", { class: "dim small", style: "grid-column:1/-1" }, more))
+  const counted = line("Recounted from every swap", money(all.fees), all.before_fee > 0 ? `${money(all.before_fee)} was swapped before the fee` : null)
+  if (account === null) return el("div", { class: "rows", style: "gap:18px" }, counted, line("In the fee account", "none yet", "Its address goes into ryme.json."))
+  if (account === "away") return el("div", { class: "rows", style: "gap:18px" }, counted, line("In the fee account", "no answer", "NEAR is away. Nothing is known, which is not zero."))
+  const held = Number(account.dollars), share = all.fees > 0 ? held / all.fees : null, isClose = share !== null && Math.abs(share - 1) <= .02
+  return el("div", { class: "rows", style: "gap:18px" }, counted, line("In the fee account", money(held), account.parts.slice(0, 3).map((part) => `${part.coin} ${money(Number(part.dollars))}`).join(", ") || null),
+    share !== null && el("div", { class: "row" }, el("span", {}, isClose ? "They agree" : "They are apart"), el("span", { class: isClose ? "good" : "bad", style: "font-weight:500" }, (isClose ? "\u2713 " : "\u25b2 ") + percent(share, 1)), el("span", { class: "dim small", style: "grid-column:1/-1" }, isClose ? "Within 2%." : "Prices moved, money was taken out, or a count is wrong.")))
+}
+
+function waiting() {
+  const block = (size, height) => el("section", { class: `card ${size} wait` }, el("i", { style: "height:14px;width:45%;margin-bottom:16px" }), el("i", { style: `height:${height}px` }))
+  app.replaceChildren(el("main", { "aria-busy": "true" }, el("header", {}, el("h1", {}, "Ryme numbers")), el("div", { class: "grid" }, Array.from({ length: 6 }, () => block("s2", 44)), block("s8", 220), block("s4", 220), block("s6", 200), block("s6", 200))))
+}
+
+function draw() {
+  const top = el("header", {}, el("h1", {}, "Ryme numbers"), el("span", { class: "dim" }, came ? "Updated " + new Date(came).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : ""), el("span", { class: "space" }),
+    picks("App", [["both", "Both"], ["iphone", "iPhone"], ["telegram", "Telegram"]], which, (value) => { which = value; draw(); load() }),
+    picks("Range", [[7, "7 days"], [30, "30 days"], [90, "90 days"], [365, "1 year"]], range, (value) => { range = value; draw(); load() }),
+    el("button", { class: "quiet", type: "button", onclick: () => { session.set(null); [last, came] = [null, 0]; login() } }, "Log out"))
+  const note = trouble && el("div", { class: "note", role: "alert" }, el("span", {}, trouble + (last ? " These are the last numbers." : "")), el("button", { type: "button", onclick: load }, "Try again"))
+  if (!last) return app.replaceChildren(el("main", {}, top, note))
+
+  const size = last.days.length / 2, before = last.days.slice(0, size), days = last.days.slice(size), today = days.at(-1), all = last.all
+  const now = (name) => sum(days, name), then = (name) => sum(before, name), isNew = then("created") === 0 && then("swaps") === 0
+  const average = (rows) => sum(rows, "swaps") ? sum(rows, "volume") / sum(rows, "swaps") : null
+  const failing = (rows) => sum(rows, "failed") + sum(rows, "finished") ? sum(rows, "failed") / (sum(rows, "failed") + sum(rows, "finished")) : null
+  const missed = failing(days), known = { active: ["a day", "active"], week: ["in 7 days", "week"], month: ["in 30 days", "month"] }, field = { day: "active", week: "week", month: "month" }[shows]
+  const money2 = (value) => value === null ? "\u2014".replace("\u2014", "none") : money(value), was = (value) => isNew ? null : value
+  const odd = last.odd, phones = last.phones.map((row) => ({ name: row.wallets === 5 ? "5 or more wallets" : row.wallets === 1 ? "1 wallet" : `${row.wallets} wallets`, size: row.phones, value: whole(row.phones), more: row.phones === 1 ? "phone or account" : "phones or accounts" }))
+
+  app.replaceChildren(el("main", {}, top, note, el("div", { class: "grid" + (last.asked === range + which || trouble ? "" : " old") },
+    tile("New wallets", whole(now("created")), [change(now("created"), was(then("created"))), which === "both" && el("div", { class: "small dim" }, `${whole(last.places.new_iphone)} iPhone, ${whole(last.places.new_telegram)} Telegram`)]),
+    tile("Active today", whole(today.active), el("div", { class: "small dim" }, `${whole(today.week)} in 7 days, ${whole(today.month)} in 30`)),
+    tile("Volume", money(now("volume")), change(now("volume"), was(then("volume")), { show: money })),
+    tile("Fees", money(now("fees")), change(now("fees"), was(then("fees")), { show: money })),
+    tile("Average swap", money2(average(days)), change(average(days) ?? 0, was(average(before)), { show: money, isPlain: true })),
+    tile("Failed moves", missed === null ? "none" : el("span", { class: missed >= .05 ? "bad" : "" }, percent(missed, 1)), el("div", { class: "small dim" }, `${whole(now("failed"))} of ${whole(now("failed") + now("finished"))}`)),
+
+    card("s6", el("span", {}, "Active wallets", !isNew && el("span", { class: "dim small", style: "font-weight:400" }, `  dotted: the ${size} days before`)), picks("Active in", [["day", "A day"], ["week", "A week"], ["month", "A month"]], shows, (value) => { shows = value; draw() }),
+      all.created === 0 ? none("The first wallet that claims or moves money shows up here.") : plot(days, (row) => row[field], { before: isNew ? null : before, height: 236, words: { label: "Active wallets over time", tip: (row, old) => said(day(row.day), whole(row[field]), ...(old && !isNew ? [`${whole(old[field])} on ${day(old.day)}`] : [])) } })),
+    card("s6", el("span", {}, "App opens", el("span", { class: "dim small", style: "font-weight:400" }, "  nameless, each phone once a day")), el("span", { class: "dim small" }, `${whole(today.opens)} today`),
+      now("opens") === 0 ? none("Nobody opened Ryme in these days.") : plot(days, (row) => row.opens, { before: then("opens") === 0 ? null : before, height: 236, words: { label: "App opens over time", tip: (row, old) => said(day(row.day), whole(row.opens), ...(old && then("opens") > 0 ? [`${whole(old.opens)} on ${day(old.day)}`] : [])) } })),
+
+    card("s4", "From a new wallet to a swap", el("span", { class: "dim small" }, which === "both" ? `${whole(last.places.iphone)} iPhone, ${whole(last.places.telegram)} Telegram` : "All time"), funnel(all)),
+    card("s4", "New wallets", null, now("created") === 0 ? none("No new wallets in these days.") : plot(grouped(days), (row) => row.created, { bars: true, words: { label: "New wallets over time", tip: (row) => said((days.length > 90 ? "Week of " : "") + day(row.day), whole(row.created), `${whole(row.funded)} got money in`, `${whole(row.first_swaps)} swapped for the first time`) } })),
+    card("s4 broad", "Volume", el("span", { class: "dim small" }, whole(now("swaps")) + " swaps"), now("volume") === 0 ? none("No swaps in these days.") : plot(grouped(days), (row) => Number(row.volume), { bars: true, isMoney: true, color: "var(--money)", words: { label: "Volume over time", tip: (row) => said((days.length > 90 ? "Week of " : "") + day(row.day), money(Number(row.volume)), `${money(Number(row.fees))} in fees`, `${whole(row.swaps)} swaps`) } })),
+
+    card("s8", "Who comes back each week, in percent", picks("Came back to", [["active", "Claim or move money"], ["swapped", "Swap"]], kept, (value) => { kept = value; draw() }), retention(last.retention)),
+    el("div", { class: "stack s4" },
+      card("", "Are the fees right?", el("span", { class: "dim small" }, "All time"), feeCheck(last)),
+      card("", "Wallets on one phone or account", last.unproven > 0 && el("span", { class: "dim small" }, `${whole(last.unproven)} unproven`), phones.length === 0 ? none("Nobody has proven themselves yet.") : ranked(phones, ""))),
+
+    card("s4", "Why moves failed", null, last.reasons.length === 0 ? none("Nothing failed in these days.") : ranked(last.reasons.slice(0, 6).map((row) => ({ name: reason(row.reason), size: row.times, value: whole(row.times), more: money(Number(row.dollars)) })), "trouble")),
+    card("s4", "Top coins", null, last.coins.length === 0 ? none("No swaps in these days.") : ranked(last.coins.slice(0, 6).map((row) => ({ name: row.coin, size: Number(row.dollars), value: money(Number(row.dollars)), more: `${whole(row.swaps)} swaps` })), "money")),
+    card("s4", "Looks farmed", el("span", { class: "dim small" }, "Counted apart"), odd.wallets === 0 ? none("Nobody does.") : el("div", { class: "rows" },
+      el("div", { class: "big", style: "margin:0" }, whole(odd.wallets), el("span", { class: "dim", style: "font-size:15px;letter-spacing:0" }, " of " + whole(odd.wallets + all.created))),
+      ranked([["Only drip, never had a cent", odd.drips], ["Five or more on one phone or account", odd.crowd], ["Swap back and forth", odd.circles]].map(([name, count]) => ({ name, size: count, value: whole(count) })), ""),
+      el("div", { class: "dim small" }, `${Number(odd.points).toLocaleString("en-US")} of ${Number(all.points).toLocaleString("en-US")} points, ${money(Number(odd.volume))} swapped`))),
+
+    card("s12", "Messages to the agent", el("span", { class: "dim small" }, whole(now("messages"))), now("messages") === 0 ? none("Nobody asked the agent yet.") : plot(grouped(days), (row) => Number(row.messages), { bars: true, height: 160, words: { label: "Messages to the agent over time", tip: (row) => said((days.length > 90 ? "Week of " : "") + day(row.day), whole(Number(row.messages)) + " messages") } }))),
+
+    el("details", {}, el("summary", {}, "Every day as a table"), el("div", { class: "scroll" }, el("table", {},
+      el("thead", {}, el("tr", {}, ["Day", "New", "Money in", "First swap", "App opens", "Active", "7 days", "30 days", "Swaps", "Volume", "Fees", "Failed", "Messages"].map((name) => el("th", {}, name)))),
+      el("tbody", {}, days.toReversed().map((row) => el("tr", {}, [row.day, whole(row.created), whole(row.funded), whole(row.first_swaps), whole(row.opens), whole(row.active), whole(row.week), whole(row.month), whole(row.swaps), money(Number(row.volume)), money(Number(row.fees)), whole(row.failed), whole(Number(row.messages))].map((value) => el("td", {}, value)))))))))
+  )
+}
+/** 1Click's words in plain ones. One nobody has seen yet shows as it is. */
+const reason = (word) => ({ QUOTE_EXPIRED: "The price ran out", NO_LIQUIDITY: "Nobody took the trade", PARTIAL_DEPOSIT: "Too little came in", OTHER: "No reason given" })[word] ?? word.toLowerCase().replaceAll("_", " ")
+
+// The address of the server sits beside this page, in the one file the app and the server read too.
+fetch("ryme.json").then((answer) => answer.json()).catch(() => null).then((found) => {
+  if (!found?.server || !found.publicKey) return app.replaceChildren(el("div", { class: "login" }, el("div", {}, el("h1", {}, "Ryme numbers"), el("p", { class: "dim" }, "There is no server yet. Its address and public key go into ryme.json."))))
+  place = found
+  session.get() ? (waiting(), load()) : login()
+  // A page that stays open keeps itself up to date.
+  setInterval(() => { if (last && !document.hidden) load() }, 5 * 60_000)
+})
+</script>
+</body>
+</html>

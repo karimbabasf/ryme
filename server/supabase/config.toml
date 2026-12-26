@@ -1,0 +1,59 @@
+# The whole server of Ryme: points, phones, the agent's relay and the numbers page. `supabase start` runs it on this Mac.
+# Own ports, so it can run beside another project's.
+project_id = "ryme"
+
+[api]
+port = 57321
+# The functions are the only door. Nothing in here may be called with the public key (see the migrations).
+schemas = ["public"]
+extra_search_path = ["public"]
+max_rows = 1000
+
+[db]
+port = 57322
+shadow_port = 57320
+major_version = 17
+
+[auth]
+# One login, made by hand in the dashboard, for the numbers page. Nobody can sign up.
+enable_signup = false
+site_url = "http://127.0.0.1:57300"
+jwt_expiry = 3600
+minimum_password_length = 14
+
+[auth.email]
+# The way in with an address and a password. Off, it would stop logins too.
+enable_signup = true
+
+[edge_runtime]
+enabled = true
+policy = "per_worker"
+inspector_port = 57383
+deno_version = 2
+
+[realtime]
+enabled = false
+[studio]
+enabled = false
+[local_smtp]
+enabled = false
+[storage]
+enabled = false
+[analytics]
+enabled = false
+
+# The phone has no account here. Each function checks for itself who is asking: a phone's key, a wallet's key or a login.
+[functions.device]
+verify_jwt = false
+[functions.points]
+verify_jwt = false
+[functions.relay]
+verify_jwt = false
+[functions.look]
+verify_jwt = false
+[functions.daily]
+verify_jwt = false
+[functions.numbers]
+verify_jwt = false
+[functions.book]
+verify_jwt = false

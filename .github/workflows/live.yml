@@ -1,0 +1,52 @@
+name: Live site
+
+# Whoever holds the Vercel login can ship a page that git never saw. This builds the last release again and compares every live file and
+# header with it. It only reads, and needs no secret: anybody can run the same with `npm run check:live` in telegram/.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - ".github/workflows/live.yml"
+      - "telegram/tools/live.mjs"
+      - "telegram/tools/release.mjs"
+      - "telegram/tools/shipped.mjs"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-${{ github.event_name }}-${{ github.ref }}
+
+jobs:
+  compare:
+    name: The live page is the last release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: telegram
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: telegram/package-lock.json
+      - id: first
+        run: node tools/live.mjs
+        continue-on-error: true
+      # A deploy tags its commit some minutes after it is live. So one look that differs is asked again with the tags of then.
+      - if: steps.first.outcome == 'failure'
+        run: sleep 600
+      - if: steps.first.outcome == 'failure'
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - if: steps.first.outcome == 'failure'
+        run: node tools/live.mjs

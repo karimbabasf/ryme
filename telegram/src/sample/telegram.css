@@ -1,0 +1,15 @@
+.pretend-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 9;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  height: 52px;
+  padding-inline: 16px;
+  background: #fff;
+  color: #0b0b0c;
+  font: 600 17px/1 system-ui, sans-serif;
+}
+.pretend-bar button { justify-self: start; min-height: 44px; font: 400 17px/1 system-ui, sans-serif; color: #2481cc; }
+.pretend-bar span:last-child { justify-self: end; color: #2481cc; letter-spacing: 2px; }

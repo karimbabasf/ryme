@@ -1,0 +1,8 @@
+node_modules/
+dist/
+dist-server/
+.tgcloud/
+.env*
+shots/
+test-results/
+.vercel/

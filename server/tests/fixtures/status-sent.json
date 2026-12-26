@@ -1,0 +1,88 @@
+{
+ "status": "SUCCESS",
+ "updatedAt": "2026-12-20T05:15:33.000Z",
+ "correlationId": "542d6ade-ae5e-4d6b-9363-3718e05144e9",
+ "swapDetails": {
+  "depositedAmount": "1000000",
+  "depositedAmountUsd": "0.999665000000",
+  "depositedAmountFormatted": "1.0",
+  "intentHashes": [
+   "BrzLZUqddgwsRG71Wc6soRUrT3WYN8gt1N6XYWr9wyTv",
+   "H4MGtWeKCM1MdJeoUpVvWLn3zfrKomTPvkWEnmemoMGG"
+  ],
+  "nearTxHashes": [
+   "FYFYzACMTJnTCTNCGDpi88jq3wBYqBQ4DoZGVj5vtP6",
+   "3yK1R2WcdptVFjJuCGyfMnLqkMqnuQAvgixddWuqmfwN",
+   "GRUKrKsebhB6QkVVp71fZd6yu55kpjbCW9gMdKPcefv2"
+  ],
+  "amountIn": "1000000",
+  "amountInFormatted": "1.0",
+  "amountInUsd": "0.999665000000",
+  "amountOut": "995398",
+  "amountOutFormatted": "0.995398",
+  "amountOutUsd": "0.995064541670",
+  "slippage": 0,
+  "refundedAmount": "0",
+  "refundedAmountFormatted": "0",
+  "refundedAmountUsd": "0",
+  "refundReason": null,
+  "refundFee": "0",
+  "withdrawFee": "2400",
+  "originChainTxHashes": [],
+  "destinationChainTxHashes": [
+   {
+    "hash": "0x547ee248686b99b2d55861239265a53df6aea273ba1e130e935375afc61b4346",
+    "explorerUrl": ""
+   }
+  ]
+ },
+ "quoteResponse": {
+  "timestamp": "2026-12-20T05:15:08.977Z",
+  "signature": "ed25519:4Mqa8YEi7Jz5VaifHyComN8f7VDscik5xspmVGm4eREuMZP9q1b6UjmpN1mz4WT7UFmu7h4ZKbk59TddqncUuWgp",
+  "quoteRequest": {
+   "dry": false,
+   "swapType": "EXACT_INPUT",
+   "depositMode": "SIMPLE",
+   "slippageTolerance": 100,
+   "originAsset": "nep141:pol-0x3c499c542cef5e3811e1192ce70d8cc03d5c3359.omdep.near",
+   "depositType": "INTENTS",
+   "destinationAsset": "nep141:base-0x833589fcd6edb6e08f4c7c32d4f71b54bda02913.omft.near",
+   "amount": "1000000",
+   "refundTo": "1111111111111111111111111111111111111111111111111111111111111111",
+   "refundType": "INTENTS",
+   "recipient": "0xabababababababababababababababababababab",
+   "recipientType": "DESTINATION_CHAIN",
+   "deadline": "2026-12-20T06:15:08.973Z",
+   "appFees": [
+    {
+     "recipient": "2da316c13fcafc3a6c957ca6a9143622119a1a747bae0975c41a579d21a4cb6e",
+     "fee": 8
+    },
+    {
+     "recipient": "9bd4b68a164559fcd793eefe0c83809c6f872f7e6d26d73a918c3e07eb24787e",
+     "fee": 12
+    }
+   ],
+   "virtualChainRecipient": null,
+   "virtualChainRefundRecipient": null,
+   "referral": "aurora-hfmj8cn56c-pda",
+   "confidentiality": "public"
+  },
+  "quote": {
+   "amountIn": "1000000",
+   "amountInFormatted": "1.0",
+   "amountInUsd": "0.999665000000",
+   "minAmountIn": "1000000",
+   "amountOut": "995398",
+   "amountOutFormatted": "0.995398",
+   "amountOutUsd": "0.995064541670",
+   "minAmountOut": "985444",
+   "timeWhenInactive": "2026-12-23T06:15:08.973Z",
+   "depositAddress": "10b09906f8a507bee0657dbc1022899f98e9d438307e3663ab3910944d77f29e",
+   "deadline": "2026-12-23T06:15:08.973Z",
+   "timeEstimate": 14,
+   "refundFee": "0",
+   "withdrawFee": "2400"
+  }
+ }
+}

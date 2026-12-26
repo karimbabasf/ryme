@@ -1,0 +1,40 @@
+{
+  "about": "Plain values that the iPhone app, the Telegram app and the server each write down for themselves. A test on each side holds them to this file. Change the value here first, then everywhere a test turns red.",
+  "fee": { "name": "ryme", "share": 25, "asked": 50, "leastThatCounts": 20 },
+  "points": { "one": 1296000, "least": 12960, "aSecond": 5, "fullDay": 432000, "aDollar": 129600 },
+  "tasks": [
+    { "id": "receive", "units": 648000, "goal": 5, "measure": "dollars" },
+    { "id": "swap", "units": 1296000, "goal": 5, "measure": "dollars" },
+    { "id": "send", "units": 648000, "goal": 10, "measure": "dollars" },
+    { "id": "coins", "units": 2592000, "goal": 3, "measure": "coins" },
+    { "id": "claims", "units": 648000, "goal": 7, "measure": "days" },
+    { "id": "weeks", "units": 3888000, "goal": 4, "measure": "weeks" },
+    { "id": "hold", "units": 2592000, "goal": 30, "measure": "days" },
+    { "id": "volume", "units": 3888000, "goal": 500, "measure": "dollars" }
+  ],
+  "limits": { "mostLoss": 0.03, "mostLossOfADeposit": 0.01, "nearReserve": "150000000000000000000000", "agentStartsAtDollars": 10 },
+  "models": ["z-ai/glm-5.3-flash", "Qwen/Qwen3.8-27B"],
+  "networks": [
+    { "id": "eth", "name": "Ethereum", "atExchange": "Ethereum (ERC-20)", "canSend": true, "needsMemo": false },
+    { "id": "base", "name": "Base", "atExchange": "Base", "canSend": true, "needsMemo": false },
+    { "id": "arb", "name": "Arbitrum", "atExchange": "Arbitrum One", "canSend": true, "needsMemo": false },
+    { "id": "op", "name": "Optimism", "atExchange": "Optimism (OP Mainnet)", "canSend": true, "needsMemo": false },
+    { "id": "pol", "name": "Polygon", "atExchange": "Polygon (POS)", "canSend": true, "needsMemo": false },
+    { "id": "avax", "name": "Avalanche", "atExchange": "Avalanche (C-Chain)", "canSend": true, "needsMemo": false },
+    { "id": "bsc", "name": "BNB Smart Chain", "atExchange": "BNB Smart Chain (BEP-20)", "canSend": true, "needsMemo": false },
+    { "id": "sol", "name": "Solana", "atExchange": "Solana (SPL)", "canSend": true, "needsMemo": false },
+    { "id": "near", "name": "NEAR", "atExchange": "NEAR", "canSend": true, "needsMemo": false },
+    { "id": "btc", "name": "Bitcoin", "atExchange": "Bitcoin", "canSend": true, "needsMemo": false },
+    { "id": "ltc", "name": "Litecoin", "atExchange": "Litecoin", "canSend": true, "needsMemo": false },
+    { "id": "doge", "name": "Dogecoin", "atExchange": "Dogecoin", "canSend": true, "needsMemo": false },
+    { "id": "bch", "name": "Bitcoin Cash", "atExchange": "Bitcoin Cash", "canSend": true, "needsMemo": false },
+    { "id": "zec", "name": "Zcash", "atExchange": "Zcash", "canSend": true, "needsMemo": false },
+    { "id": "tron", "name": "Tron", "atExchange": "Tron (TRC-20)", "canSend": true, "needsMemo": false },
+    { "id": "cardano", "name": "Cardano", "atExchange": "Cardano", "canSend": true, "needsMemo": false },
+    { "id": "sui", "name": "Sui", "atExchange": "Sui", "canSend": true, "needsMemo": false },
+    { "id": "aptos", "name": "Aptos", "atExchange": "Aptos", "canSend": true, "needsMemo": false },
+    { "id": "xrp", "name": "XRP Ledger", "atExchange": "XRP Ledger", "canSend": false, "needsMemo": false },
+    { "id": "ton", "name": "TON", "atExchange": "TON", "canSend": true, "needsMemo": false },
+    { "id": "stellar", "name": "Stellar", "atExchange": "Stellar", "canSend": false, "needsMemo": true }
+  ]
+}

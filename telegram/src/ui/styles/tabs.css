@@ -1,0 +1,83 @@
+/* The bar floats over the pages. What scrolls or ends at the bottom of one leaves this much free, also what a tab brings along. */
+.stage[data-bar],
+.tab-page[data-bar] { --bottom-edge: calc(max(var(--under), 12px) + 72px); }
+.stage[data-away] { visibility: hidden; }
+/* Sideways belongs to the page, which goes to the one beside. Down still scrolls. */
+.stage, .tab-page, .tab-page .scroller, .stage .scroller, .tab-bar { touch-action: pan-y; }
+
+.tab-page {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding-top: var(--top-edge);
+  background: var(--white);
+  isolation: isolate;
+}
+/* As tall as the bar of Home, so the round button is in the same place on every tab. */
+.tab-head { flex: none; display: flex; align-items: center; gap: 10px; height: 60px; padding-inline: var(--margin); }
+.tab-title { flex: 1; min-width: 0; font-size: 1.75rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.part-none { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px 32px var(--bottom-edge); color: var(--dim); font-size: 1.0625rem; line-height: 1.375rem; text-align: center; text-wrap: balance; }
+.part-none .button { max-width: 200px; color: var(--ink); }
+
+/* Rows dissolve on their way under the bar. Eased at both ends and solid only behind the bar, or it cuts them in a line. */
+.tab-fade {
+  --edge: calc(38px + var(--under));
+  position: absolute;
+  inset: auto 0 0;
+  height: calc(76px + var(--edge));
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  pointer-events: none;
+  background: linear-gradient(to top, #fff var(--edge), rgb(255 255 255 / 0.957) calc(var(--edge) + 9.5px), rgb(255 255 255 / 0.844) calc(var(--edge) + 19px), rgb(255 255 255 / 0.684) calc(var(--edge) + 28.5px), rgb(255 255 255 / 0.5) calc(var(--edge) + 38px), rgb(255 255 255 / 0.316) calc(var(--edge) + 47.5px), rgb(255 255 255 / 0.156) calc(var(--edge) + 57px), rgb(255 255 255 / 0.043) calc(var(--edge) + 66.5px), rgb(255 255 255 / 0));
+  transition: opacity var(--fade);
+}
+.tab-fade[data-off] { opacity: 0; }
+/* Over the black of the points. White there is a haze. */
+.tab-fade.dark { --ground: 11 11 12; background: linear-gradient(to top, rgb(var(--ground)) var(--edge), rgb(var(--ground) / 0.844) calc(var(--edge) + 19px), rgb(var(--ground) / 0.5) calc(var(--edge) + 38px), rgb(var(--ground) / 0.156) calc(var(--edge) + 57px), rgb(var(--ground) / 0)); }
+
+/* As low as it can float: over the home indicator's strip, or off the edge of a phone without one. */
+.tab-bar {
+  position: absolute;
+  inset: auto 0 max(8px, var(--bottom-edge) - 10px);
+  display: flex;
+  gap: 10px;
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+  container: tab-bar / inline-size;
+  isolation: isolate;
+  pointer-events: none;
+}
+.tab-bar[data-off],
+html[data-keyboard] .tab-bar { transform: translateY(140px); }
+/* Nearest to the app's spring: never more than 2.5% off it. */
+@media (prefers-reduced-motion: no-preference) {
+  .tab-bar { transition: transform 500ms cubic-bezier(0.3, 0.45, 0.1, 1); }
+}
+.tab-home, .tab-pill { position: relative; display: flex; align-items: center; padding: 5px; border-radius: 31px; }
+.tab-home { flex: none; gap: 10px; }
+.tab-pill { flex: 1; }
+/* White, with no line around it. One soft shadow lifts it off a white page, and the puck runs between it and the signs. */
+.tab-home::before, .tab-pill::before { content: ""; position: absolute; inset: 0; z-index: -2; border-radius: inherit; background: var(--white); box-shadow: 0 5px 32px rgb(0 0 0 / 0.13); }
+.tab { pointer-events: auto; border-radius: 31px; }
+.tab:not(:disabled):active { scale: none; }
+.tab-pill .tab { flex: 1; display: flex; justify-content: center; }
+.tab-pill .tab:first-child { justify-content: flex-start; }
+.tab-pill .tab:last-child { justify-content: flex-end; }
+.tab-circle { flex: none; display: grid; place-items: center; width: 52px; height: 52px; }
+.tab-circle, .tab-name { transition: opacity var(--press); }
+.tab:active .tab-circle, .tab:active .tab-name { opacity: 0.8; }
+.tab-sign { position: relative; }
+/* Lucide draws the wallet half a point to the right of its middle. */
+.tab-home .tab-sign { left: -0.5px; }
+.tab-name { padding-right: 18px; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; white-space: nowrap; }
+@container tab-bar (max-width: 16.3rem) { .tab-name { display: none; } }
+.tab-puck { position: absolute; top: 0; left: 0; z-index: -1; width: 52px; height: 52px; border-radius: 999px; background: var(--yellow); }
+.tab-news { position: absolute; top: -3px; right: -5px; width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); opacity: 0; scale: 0; transition: opacity var(--fade), scale var(--fade); }
+.tab-news[data-on] { opacity: 1; scale: 1; }

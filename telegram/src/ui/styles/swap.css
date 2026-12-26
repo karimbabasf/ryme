@@ -1,0 +1,82 @@
+.form { padding-inline: var(--margin); padding-top: 6px; }
+.card { position: relative; padding: 16px; border-radius: var(--card); }
+.card + .card, .pair + .card { margin-top: 8px; }
+.card.solid { background: var(--surface); }
+.card > :not(.ground) { position: relative; }
+.card-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-label { color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; font-weight: 500; }
+.card-note { color: var(--dim); font-size: 0.9375rem; line-height: 1.25rem; text-align: right; }
+.card-note.wrong { color: var(--down); }
+.card-worth { color: var(--dim); font-size: 0.9375rem; line-height: 1.375rem; min-height: 1.375rem; }
+.card-message { flex: 1; padding: 8px 0; font-size: 1rem; line-height: 1.375rem; text-wrap: pretty; }
+
+.amount-room { flex: 1; min-width: 0; container-type: inline-size; }
+/* Up to its full size, and smaller when its letters need more than the room there is. */
+.fits { font-size: min(var(--full, 2.5rem), calc(100cqi / (var(--letters) * 0.58))); }
+/* Figures of one width: with the tight spacing of big amounts Geist pulls the point of "7.1" into the 1 until nobody sees it. */
+.amount, .get-number, .review-amount, .total, .price { font-variant-numeric: tabular-nums; }
+/* What it is worth is right under it, and a keyboard scrolls to the field alone. */
+.amount { scroll-margin-block: 60px; display: block; width: 100%; height: 3.25rem; padding: 0; border: 0; background: none; caret-color: var(--ink); line-height: 3.25rem; font-weight: 500; letter-spacing: -0.035em; }
+.amount:focus-visible { outline: none; }
+.amount::placeholder { color: var(--hint); opacity: 1; }
+.amount[data-wrong] { color: var(--down); }
+.get-number { display: block; line-height: 3.25rem; font-weight: 500; letter-spacing: -0.035em; white-space: nowrap; color: var(--hint); transition: color var(--fade); }
+.get[data-firm] .get-number { color: var(--ink); }
+
+.pill { position: relative; flex: none; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 6px 16px 6px 6px; border-radius: 20px; }
+.pill > * { position: relative; }
+.pill > .pill-ground { position: absolute; inset: 0; border-radius: 20px; background: var(--white); }
+.pill-mark { width: 28px; height: 28px; }
+.pill-name { font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.pill-turn { margin: 0 -4px 0 -2px; color: var(--dim); }
+button.pill::after { content: ""; position: absolute; inset: -4px 0; }
+
+.slider { --size: 28px; display: block; width: 100%; height: 44px; margin: 4px 0 6px; background: none; appearance: none; -webkit-appearance: none; cursor: pointer; touch-action: pan-y; }
+.slider::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(var(--ink) 0 0) 0 / calc(var(--size) / 2 + (100% - var(--size)) * var(--share)) 100% no-repeat var(--track); }
+.slider::-webkit-slider-thumb { appearance: none; -webkit-appearance: none; width: var(--size); height: var(--size); margin-top: -12px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 0.5px rgb(11 11 12 / 0.06), 0 2px 6px rgb(11 11 12 / 0.16); transition: scale var(--press); }
+.slider:active::-webkit-slider-thumb { scale: 1.12; }
+.slider:focus-visible { outline: none; }
+.slider:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--ink); outline-offset: 2px; }
+.shares { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.share-tile { position: relative; min-height: 35px; border-radius: var(--tile); background: var(--white); font-size: 0.9375rem; line-height: 1.25rem; text-align: center; }
+.share-tile:disabled, .max:disabled { background: var(--well); color: var(--off); }
+.share-tile::after { content: ""; position: absolute; inset: -5px 0; }
+/* With the keyboard up there is room for the two amounts and the button, and nothing else. */
+html[data-keyboard] .share, html[data-keyboard] .details-line, html[data-keyboard] .details { display: none; }
+
+.details-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; margin-top: 9px; padding: 8px 16px; font-size: 0.9375rem; line-height: 1.375rem; }
+.details-line:not(:disabled):active { scale: 0.98; }
+.details-least { color: var(--dim); }
+.details-turn { display: flex; align-items: center; gap: 8px; }
+.details { margin-top: 8px; padding-bottom: 18px; background: var(--surface); }
+.details-head { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 34px; margin-bottom: 4px; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.details-head .icon { color: var(--dim); }
+.details-head::after { content: ""; position: absolute; inset: -5px 0; }
+.details .facts > div:first-child { margin-bottom: 6px; }
+
+.search { display: flex; align-items: center; gap: 12px; min-height: 48px; padding-inline: 16px; border-radius: 18px; background: var(--surface); color: var(--faint); }
+.search input { flex: 1; min-width: 0; height: 48px; padding: 0; border: 0; background: none; color: var(--ink); font-size: 1.0625rem; appearance: none; -webkit-appearance: none; }
+.search input:focus-visible { outline: none; }
+.search input::placeholder { color: var(--faint); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.picks { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.pick { position: relative; }
+.pick > .ground { border-radius: 22px; }
+.pick-row { position: relative; display: flex; align-items: center; gap: 14px; width: 100%; min-height: 62px; padding: 6px 12px; }
+.pick-row:not(:disabled):active { scale: 0.98; }
+.pick-mark { flex: none; width: 40px; height: 40px; }
+.pick-name { flex: 1; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.pick-was { display: block; color: var(--dim); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 400; }
+.pick-check { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--yellow); }
+.picks-none { padding: 24px 12px; color: var(--dim); text-align: center; overflow-wrap: anywhere; }
+
+/* Round, ringed in the page's own colour, so it sits in the 8 px gap over both cards' edges. */
+.card.get > .flip { position: absolute; z-index: 2; top: -24px; left: calc(50% - 20px); display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface); box-shadow: inset 0 0 0 4px var(--white); }
+.flip:disabled { opacity: 0.4; }
+.flip::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; }
+.flip .icon { rotate: calc(var(--turns) * 180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  /* The app's spring, as the tab bar has it. A tap in the middle of a turn goes on from where it is. */
+  .flip .icon { transition: rotate 500ms cubic-bezier(0.3, 0.45, 0.1, 1); }
+}

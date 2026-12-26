@@ -1,0 +1,71 @@
+.front { position: absolute; inset: 0; display: flex; flex-direction: column; width: 100%; max-width: 480px; margin-inline: auto; padding-top: var(--top-edge); background: var(--white); }
+.late { align-items: center; justify-content: center; animation: late 160ms ease-out 600ms backwards; }
+@keyframes late { from { opacity: 0; } }
+.front-middle { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 24px var(--margin) 12vh; overflow: hidden auto; text-align: center; }
+/* Before anything has to be read. 44 to touch. */
+.front-language { position: absolute; top: calc(var(--top-edge) + 10px); right: var(--margin); z-index: 1; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 12px; border-radius: 20px; background: var(--surface); font-size: 0.9375rem; line-height: 1.25rem; font-weight: 500; }
+.front-language::after { content: ""; position: absolute; inset: -2px 0; }
+.front-brand { display: flex; align-items: center; gap: 18px; }
+.front-brand .brand-name { font-size: 3.375rem; }
+.brand-cubes { display: block; flex: none; }
+.front-text { max-width: 21rem; margin-top: 10px; color: var(--dim); font-size: 1.0625rem; line-height: 1.4375rem; text-wrap: balance; }
+/* A Mac's window is shorter than a phone: the cubes (mark() in Start.tsx) and the name are 0.82 of a phone's, and the line under them has more room. */
+[data-mac] .front-brand { gap: 15px; }
+[data-mac] .front-brand .brand-name { font-size: 2.75rem; }
+[data-mac] .front-text { margin-top: 14px; }
+/* Where a phone has its second button, a Mac says where a wallet is made. A line too long breaks after the question, never inside a sentence. */
+.front-note { padding-top: 10px; color: var(--faint); font-size: 0.9375rem; line-height: 1.25rem; text-align: center; }
+.front-note span { display: inline-block; }
+/* A Chinese question mark is a full square with its own room after it, so the space between the two takes none. */
+.front-note span + span:lang(zh) { margin-left: -0.28em; }
+.shut-title { margin-top: 20px; font-size: 1.625rem; line-height: 2.125rem; font-weight: 600; letter-spacing: -0.02em; }
+
+.steps-bar { flex: none; display: flex; align-items: center; min-height: 34px; padding: 10px var(--margin) 0; }
+.progress { display: flex; gap: 5px; }
+.progress span { width: 11px; height: 6px; border-radius: 3px; background: var(--well); }
+.progress span[data-state="done"] { background: var(--ink); }
+.progress span[data-state="now"] { width: 28px; background: var(--ink); }
+.step-title { margin: 8px 0 8px; font-size: 2rem; line-height: 2.5rem; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+@media (max-width: 410px) { .step-title { font-size: 1.8125rem; line-height: 2.25rem; } }
+
+.points { display: grid; gap: 22px; margin-top: 22px; }
+.point { display: flex; gap: 16px; }
+.point-mark { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: var(--inner); background: var(--yellow); }
+.point > span:last-child { display: flex; flex-direction: column; gap: 4px; }
+.point b { font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.point b + span { color: var(--dim); font-size: 1rem; line-height: 1.375rem; text-wrap: pretty; }
+
+.risks { display: grid; gap: 10px; margin-top: 14px; }
+.risks .card { margin: 0; padding: 18px; }
+.risks h2 { display: flex; align-items: center; gap: 10px; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.risks p { margin-top: 6px; color: var(--dim); font-size: 1rem; line-height: 1.375rem; text-wrap: pretty; }
+.agree { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; width: fit-content; min-height: 48px; margin: 0 auto; padding: 0 12px; font-size: 1.0625rem; font-weight: 500; cursor: pointer; }
+.agree input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.agree-box { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--track); color: transparent; transition: background-color var(--fade), color var(--fade); }
+.agree input:checked + .agree-box { background: var(--ink); color: var(--white); }
+.agree:has(:focus-visible) { outline: 2px solid var(--ink); border-radius: var(--tile); }
+
+.cells { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cell { display: flex; align-items: center; gap: 6px; min-height: 48px; padding-left: 12px; border-radius: var(--inner); background: var(--surface); }
+.cell span { flex: none; color: var(--faint); font-size: 0.8125rem; }
+.cell input { flex: 1; width: 0; min-width: 0; height: 48px; padding: 0 6px 0 0; border: 0; border-radius: 0 var(--inner) var(--inner) 0; background: none; font-size: 1rem; }
+.cell input:focus-visible { outline: none; }
+.cell:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.cell[data-wrong] { box-shadow: inset 0 0 0 2px var(--down); }
+.foot > .form-note { margin: 0 4px 4px; text-align: center; }
+/* Out of sight the words are too, and the keyboard stays where it is. */
+.cells[data-covered] input { color: transparent; }
+.ideas[data-covered] { visibility: hidden; }
+.ideas { display: flex; flex-wrap: wrap; gap: 8px; min-height: 44px; margin-top: 18px; }
+.idea { min-height: 44px; padding: 8px 14px; border-radius: 14px; background: var(--surface); font-size: 0.9375rem; line-height: 1.25rem; }
+.words-left { margin-bottom: 8px; color: var(--faint); font-size: 0.9375rem; line-height: 1.25rem; text-align: center; text-wrap: balance; }
+.words-left.wrong { color: var(--down); }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The cubes land one after another: the two below, then the one on top. Once, on the first page. */
+  .landing .cube { animation: land 0.5s cubic-bezier(0.22, 0.8, 0.2, 1) backwards; }
+  .landing .cube:nth-child(2) { animation-delay: 0.05s; }
+  .landing .cube:nth-child(3) { animation-delay: 0.15s; }
+  .landing .cube:nth-child(1) { animation-delay: 0.28s; }
+}
+@keyframes land { from { opacity: 0; translate: 0 -20px; } }

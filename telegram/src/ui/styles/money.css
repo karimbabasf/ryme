@@ -1,0 +1,103 @@
+.address { display: flex; flex-wrap: wrap; gap: 1px 0.6ch; font-family: "Geist Mono", ui-monospace, monospace; font-size: 0.9375rem; line-height: 1.3125rem; letter-spacing: -0.01em; overflow-wrap: anywhere; }
+
+.to-head { margin-bottom: 2px; }
+.to-tools { display: flex; gap: 8px; }
+.tool { position: relative; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--white); }
+.tool::after { content: ""; position: absolute; inset: -6px -4px; }
+.to-field { display: block; width: 100%; min-height: 28px; padding: 3px 0; border: 0; resize: none; background: none; color: inherit; font: 400 1rem/1.375rem "Geist Mono", ui-monospace, monospace; letter-spacing: -0.01em; field-sizing: content; user-select: text; -webkit-user-select: text; }
+.to-field::placeholder { color: var(--faint); opacity: 1; font-family: Geist, sans-serif; letter-spacing: 0; }
+.to-field:focus-visible { outline: none; }
+.to-address { display: block; width: 100%; max-width: 17.5rem; min-height: 28px; padding: 3px 0; border-radius: 8px; }
+.to-address:not(:disabled):active { scale: 1; }
+.to-note { display: flex; align-items: center; gap: 6px; min-height: 28px; margin-top: 4px; font-size: 0.9375rem; line-height: 1.25rem; text-wrap: pretty; }
+.to-note.wrong { color: var(--down); }
+.to-note.found { color: var(--up); }
+.to-change { position: relative; margin-left: auto; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.to-change::after { content: ""; position: absolute; inset: -12px -8px; }
+
+.networks { margin-top: 8px; }
+.networks-question { color: var(--dim); font-size: 0.9375rem; line-height: 1.25rem; text-wrap: pretty; }
+.networks-help { margin-top: 4px; color: var(--dim); font-size: 0.9375rem; line-height: 1.25rem; text-wrap: pretty; }
+.networks-question:has(+ .networks-help) { color: var(--ink); font-weight: 500; }
+.networks ul { display: grid; gap: 6px; margin-top: 10px; }
+.network-row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 8px 12px; border-radius: 14px; background: var(--white); font-size: 1rem; line-height: 1.375rem; font-weight: 500; }
+.network-row:not(:disabled):active { scale: 0.98; }
+.deposit-paused { padding: 0 0 14px; font-size: 1rem; line-height: 1.375rem; text-wrap: pretty; }
+.network-paused { margin-left: auto; color: var(--dim); font-size: 0.9375rem; font-weight: 400; }
+.network-mark { flex: none; display: block; width: 24px; height: 24px; }
+.network-row .network-mark { width: 32px; height: 32px; }
+.to-note .network-mark { width: 20px; height: 20px; }
+.with-mark { display: flex; align-items: center; gap: 6px; }
+.with-mark .network-mark { width: 18px; height: 18px; }
+
+.choice { display: block; width: 100%; color: inherit; }
+.choice:disabled { color: inherit; }
+.choice:not(:disabled):active { scale: 0.98; }
+.choice .card-label { display: block; }
+.choice-line { display: flex; align-items: center; gap: 10px; min-height: 28px; margin-top: 6px; }
+.choice-mark { flex: none; display: block; width: 26px; height: 26px; }
+.choice-name { font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.choice-turn { margin-left: auto; color: var(--dim); }
+
+.max { flex: none; position: relative; min-width: 60px; min-height: 38px; padding: 6px 14px; border-radius: var(--tile); background: var(--white); font-size: 0.9375rem; line-height: 1.25rem; font-weight: 500; text-align: center; }
+.max::after { content: ""; position: absolute; inset: -4px; }
+
+.comment { display: block; }
+.comment input { display: block; width: 100%; height: 36px; padding: 0; border: 0; background: none; font-size: 1.0625rem; }
+.comment input::placeholder { color: var(--faint); opacity: 1; }
+.comment input:focus-visible { outline: none; }
+.card:has(.comment input:focus) > .ground { box-shadow: inset 0 0 0 2px var(--ink); }
+.comment-note { color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; text-wrap: pretty; }
+
+.form-note { margin: 14px 4px 0; font-size: 1rem; line-height: 1.375rem; text-wrap: pretty; }
+
+.review-head { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; padding: 4px 0 18px; text-align: center; container-type: inline-size; }
+.review-mark { width: 56px; height: 56px; }
+.review-amount { margin-top: 6px; max-width: 100%; line-height: 3.25rem; font-weight: 500; letter-spacing: -0.035em; overflow-wrap: anywhere; }
+.review-worth { margin-top: 4px; color: var(--dim); font-size: 1.0625rem; line-height: 1.5rem; }
+.review .address { margin: 4px 0 12px; }
+.review-warning { display: flex; gap: 12px; margin: 16px 4px 0; color: var(--dim); font-size: 0.9375rem; line-height: 1.25rem; text-wrap: pretty; }
+.review-warning .icon { margin-top: 1px; }
+
+/* Receive */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair .card + .card { margin-top: 0; }
+.pair .card { min-width: 0; container-type: inline-size; }
+@container (max-width: 7rem) { .pair .choice-turn { display: none; } }
+.pair .choice-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.deposit { padding: 24px 16px; display: flex; flex-direction: column; align-items: center; }
+/* What is left of the screen, so the rules under it are read without scrolling. His size where there is room. */
+.qr-tile { position: relative; width: clamp(140px, calc(var(--view-height, 800px) - var(--top-edge) - var(--bottom-edge) - 506px - var(--more, 0px)), 270px); padding: 12px; border-radius: 24px; background: var(--white); }
+.form:has(.memo) .qr-tile { --more: 140px; }
+.form:has(.backup-line) .qr-tile { --more: 76px; }
+.deposit > .deposit-rules { max-width: 19rem; margin-bottom: 14px; }
+.deposit-rules > p + p { margin-top: 4px; }
+.deposit-rules b { color: var(--ink); font-weight: 500; }
+/* On a small phone and a Mac every line counts: what loses money has to be read beside the button that copies. */
+@media (max-height: 700px) { .deposit { padding-top: 16px; } .deposit > .deposit-rules { max-width: none; } }
+.deposit-short { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--ink); font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; }
+.qr { display: block; width: 100%; height: auto; }
+.deposit .address { justify-content: center; max-width: 17.5rem; margin-top: 16px; user-select: text; -webkit-user-select: text; }
+.deposit-life { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; text-align: center; }
+.deposit-rules { color: var(--dim); font-size: 0.9375rem; line-height: 1.3125rem; text-align: center; text-wrap: balance; }
+.watching { display: flex; align-items: center; gap: 12px; padding: 0 4px 10px; }
+.watching-mark { flex: none; display: grid; place-items: center; width: 28px; height: 28px; }
+.watching[data-came] .watching-mark { border-radius: 50%; background: var(--yellow); }
+.watching > span:last-child { display: flex; flex-direction: column; color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; text-wrap: pretty; }
+.watching b { color: var(--ink); font-size: 0.9375rem; font-weight: 500; }
+.deposit-wait { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; min-height: 380px; color: var(--dim); font-size: 0.9375rem; }
+/* When the app comes back the phone answers in a few frames. Nothing to read before it takes long. */
+.deposit-wait > :not(.ground) { animation: late 160ms ease-out 300ms backwards; }
+.memo { width: 100%; margin-bottom: 14px; padding: 14px; border-radius: 18px; background: var(--white); }
+.memo-line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.memo-value { font-family: "Geist Mono", ui-monospace, monospace; font-size: 1.25rem; line-height: 1.625rem; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.memo-copy { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--surface); }
+.memo-warning { margin-top: 8px; font-size: 0.9375rem; line-height: 1.3125rem; font-weight: 500; text-wrap: pretty; }
+.backup-line { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; padding: 12px 12px 12px 16px; border-radius: 22px; background: var(--surface); font-size: 0.875rem; line-height: 1.25rem; }
+.backup-line p { flex: 1; color: var(--dim); text-wrap: pretty; }
+.backup-line button { position: relative; flex: none; min-height: 38px; padding: 6px 14px; border-radius: var(--tile); background: var(--white); font-weight: 500; }
+.backup-line button::after { content: ""; position: absolute; inset: -4px; }
+.side-by-side { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+.bring-title { font-size: 1.25rem; line-height: 1.75rem; font-weight: 600; letter-spacing: -0.01em; }
+.bring-text { margin: 2px 0 14px; color: var(--dim); font-size: 0.9375rem; line-height: 1.3125rem; }
+.bring .button.plain { display: none; }

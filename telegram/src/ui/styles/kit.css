@@ -1,0 +1,180 @@
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: var(--control);
+  font-size: 1.0625rem;
+  line-height: 1.375rem;
+  font-weight: 600;
+  text-align: center;
+}
+.button.yellow { background: var(--yellow); }
+.button.grey { background: var(--surface); }
+.button.white { background: var(--white); }
+.button.plain { min-height: 48px; }
+.button:disabled { background: var(--surface); color: var(--off); }
+.button[data-waiting] { background: var(--yellow); color: var(--ink); }
+/* On a card in the chat, where the one button has to be smaller, as on iPhone. */
+.button.small { min-height: 44px; padding: 8px 12px; border-radius: 12px; font-size: 0.9375rem; line-height: 1.25rem; }
+.button.small.white { font-weight: 500; }
+.button.small:disabled { background: var(--well); }
+.button.small[data-waiting] { background: var(--yellow); }
+
+/* Fills from the left while a finger is on it, in the two seconds of HoldButton.tsx. */
+.button.hold { position: relative; overflow: hidden; background: var(--surface); color: var(--down); touch-action: none; }
+.button.hold[data-held] { color: var(--ink); }
+.hold-fill { position: absolute; inset: 0; background: var(--warn); transform: scaleX(0); transform-origin: 0 50%; transition: transform 180ms ease-out; }
+.hold[data-held] .hold-fill { transform: none; transition: transform 2s linear; }
+.hold-name { position: relative; display: flex; align-items: center; gap: 10px; }
+
+/* Words that trade places: the old ones are gone before the new ones come, or they show through each other. */
+.trade { animation: late 180ms ease-out 50ms backwards; }
+
+.round {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--surface);
+  position: relative;
+}
+/* 44 to touch, 40 to see. */
+.round::after { content: ""; position: absolute; inset: -4px; }
+
+.spinner { flex: none; animation: turn 0.9s linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+
+.coin-icon { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.coin-letters { display: grid; place-items: center; background: var(--ink); color: var(--white); font-size: 0.6875rem; font-weight: 600; }
+
+.segments { display: inline-flex; padding: 3px; border-radius: var(--tile); background: var(--well); }
+.segment { position: relative; display: grid; place-items: center; cursor: pointer; }
+.segment input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.segment-tile { position: absolute; inset: 0; border-radius: 9px; background: var(--white); }
+.segment-name { position: relative; white-space: nowrap; color: var(--dim); transition: color var(--fade); }
+.segment[data-on] .segment-name { color: var(--ink); }
+.segment:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 9px; }
+.segments .segment { min-width: 46px; min-height: 30px; padding: 4px 10px; font-size: 0.9375rem; line-height: 1.25rem; }
+
+/* A question over the page. */
+.sheet-room { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+/* Over the whole screen, also behind a keyboard, which may have gone without the page hearing of it. */
+.scrim { position: absolute; inset: calc(0px - var(--view-top, 0px)) 0 calc(0px - var(--view-under, 0px)); background: rgb(11 11 12 / 0.28); }
+.sheet {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(100% - 16px);
+  max-width: 464px;
+  max-height: calc(100% - 24px);
+  margin: 0 auto;
+  margin-bottom: max(8px, var(--bottom-edge) - 12px);
+  padding: 40px 24px 20px;
+  overflow: hidden auto;
+  border-radius: 36px;
+  background: var(--white);
+}
+html[data-keyboard] .sheet { margin-bottom: 8px; }
+.grabber { position: absolute; top: 12px; left: 50%; width: 36px; height: 4px; margin-left: -18px; border-radius: 2px; background: #d9d9de; }
+.sheet-title { font-size: 1.875rem; line-height: 2.25rem; font-weight: 600; letter-spacing: -0.02em; }
+.sheet-title.small { font-size: 1.5rem; line-height: 2rem; }
+.sheet-title.with-icon { display: flex; align-items: center; gap: 14px; font-size: 1.25rem; line-height: 1.625rem; letter-spacing: -0.01em; }
+/* A line under the title, beside the icon. */
+.sheet-title-words { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.sheet-under { color: var(--dim); font-size: 1.0625rem; line-height: 1.375rem; font-weight: 400; letter-spacing: 0; }
+.sheet-text { margin: 12px 0 16px; color: var(--dim); font-size: 1rem; line-height: 1.375rem; text-wrap: pretty; }
+.sheet-note { min-height: 1.375rem; margin: 10px 2px 14px; color: var(--down); font-size: 0.9375rem; line-height: 1.375rem; }
+/* Stays under the thumb when the rest is taller than the phone. */
+.sheet-foot { position: sticky; bottom: -20px; z-index: 1; margin: 20px 0 -20px; padding-bottom: 20px; display: flex; flex-direction: column; gap: 4px; background: var(--white); }
+
+.field {
+  position: relative;
+  border-radius: var(--control);
+  background: var(--surface);
+  transition: box-shadow var(--fade);
+}
+.field:focus-within { box-shadow: inset 0 0 0 2px var(--ink); }
+.field[data-wrong] { box-shadow: inset 0 0 0 2px var(--down); }
+.field-label { position: absolute; top: 12px; left: 16px; color: var(--dim); font-size: 0.8125rem; line-height: 1.125rem; font-weight: 500; pointer-events: none; }
+.field-input { width: 100%; min-height: 66px; padding: 30px 64px 10px 16px; border: 0; background: none; font-size: 1.0625rem; line-height: 1.5rem; }
+.field-input:focus-visible { outline: none; }
+.field-end { position: absolute; top: 0; right: 4px; bottom: 0; display: flex; align-items: center; color: var(--dim); }
+.field-eye { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; }
+
+.facts { display: grid; gap: 5px; font-size: 0.9375rem; line-height: 1.3125rem; }
+.facts > div { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.facts dt { color: var(--dim); }
+.facts dd { text-align: right; overflow-wrap: anywhere; }
+.facts .was { color: var(--faint); }
+/* Letter by letter, with its line breaks and its spaces. */
+.facts .as-signed { white-space: pre-wrap; }
+.facts.in-card { gap: 6px; padding: 16px; border-radius: var(--control); background: var(--surface); }
+
+.outcome { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.outcome-middle { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 24px var(--margin); text-align: center; }
+.outcome-mark { position: relative; flex: none; width: 88px; height: 88px; border-radius: 50%; background: var(--surface); transition: background-color var(--fade); }
+.outcome-mark[data-status="done"] { background: var(--yellow); }
+.outcome-icon { position: absolute; inset: 0; display: grid; place-items: center; }
+.outcome-title { margin-top: 12px; font-size: 2.125rem; line-height: 2.625rem; font-weight: 600; letter-spacing: -0.025em; }
+.outcome-text { max-width: 24rem; margin-top: 12px; color: var(--dim); font-size: 1.0625rem; line-height: 1.375rem; text-wrap: balance; overflow-wrap: anywhere; }
+
+.outcome-slow { max-width: 24rem; margin-top: 14px; color: var(--dim); font-size: 0.9375rem; line-height: 1.3125rem; text-wrap: balance; }
+.outcome .backup-line { margin-top: 22px; text-align: left; }
+.steps { width: 100%; margin-top: 18px; padding: 16px; display: grid; gap: 14px; border-radius: 24px; background: var(--surface); text-align: left; font-size: 1.0625rem; line-height: 1.5rem; }
+.step { display: flex; align-items: center; gap: 12px; }
+.step[data-state="next"] { color: var(--faint); }
+.step-mark { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; }
+.step[data-state="done"] .step-mark { background: var(--ink); color: var(--white); }
+.step[data-state="next"] .step-mark { background: var(--track); }
+
+/* Three places on one circle, its middle where the cubes meet. */
+.cubes { position: relative; flex: none; display: block; }
+.cube { position: absolute; left: 26.4%; top: 30.7%; width: 47.2%; height: 53.9%; overflow: visible; transform: rotate(var(--at)) translateY(-56.8%) rotate(calc(-1 * var(--at))); }
+@media (prefers-reduced-motion: no-preference) {
+  /* They trade places every 880 ms. The curve is the iPhone's spring of 0.62 s and 0.18 bounce, never more than 1.4 degrees off. */
+  [data-working] .cube { animation: trade 880ms infinite; }
+}
+/* Pulled in: as on iPhone, each falls the last 60% of the mark's size and fades in, and Reduce Motion keeps only the fade. */
+[data-pulled] .cube { --in: clamp(0, calc(var(--p, 1) * 1.8 - var(--order) * 0.4), 1); opacity: var(--in); }
+@media (prefers-reduced-motion: no-preference) {
+  [data-pulled] .cube { translate: 0 calc((var(--in) - 1) * var(--fall)); }
+}
+@keyframes trade {
+  from { animation-timing-function: cubic-bezier(0.222, 0.125, 0.2, 1.188); }
+  72.7%, to { transform: rotate(calc(var(--at) + 120deg)) translateY(-56.8%) rotate(calc(-1 * var(--at) - 120deg)); }
+}
+
+/* Everything about one move, behind one line. */
+.trail { text-align: left; }
+.trail-lines { display: grid; gap: 16px; padding: 2px 18px 18px; }
+.proof { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; }
+.proof > span:first-child { flex: 1; min-width: 0; }
+.proof-name { display: block; color: var(--dim); font-size: 0.9375rem; line-height: 1.3125rem; }
+.proof-text { display: block; margin-top: 2px; font-family: "Geist Mono", monospace; font-size: 0.9375rem; line-height: 1.3125rem; overflow-wrap: anywhere; }
+.proof-copy { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--white); }
+.proof-copy { position: relative; }
+button.proof-copy::after { content: ""; position: absolute; inset: -5px; }
+/* Beside a move that got stuck, in the open. */
+.help { display: grid; gap: 14px; width: 100%; margin-top: 22px; padding: 18px; border-radius: var(--card); background: var(--surface); text-align: left; }
+.help-text { color: var(--dim); font-size: 0.9375rem; line-height: 1.3125rem; text-wrap: pretty; }
+.mail { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text; }
+.trail-all { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 45px; border-radius: 14px; background: var(--white); font-weight: 500; }
+.proof:active, .trail-all:active { opacity: 0.6; }
+
+/* One line that opens to the rest of it. */
+.fold { position: relative; margin-top: 12px; }
+.fold .ground { border-radius: var(--control); }
+.fold-head { position: relative; display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 56px; padding: 0 16px; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; text-align: left; }
+.fold-head:active { opacity: 0.8; }
+.fold-head .icon { color: var(--dim); transition: rotate 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.fold-head[data-open] .icon { rotate: 180deg; }
+.fold-rest { position: relative; padding: 0 16px 16px; }
+.fold-text { display: grid; gap: 1.25rem; color: var(--dim); font-size: 0.9375rem; line-height: 1.25rem; text-wrap: pretty; }
+@media (prefers-reduced-motion: reduce) {
+  .fold-head .icon { transition: none; }
+}

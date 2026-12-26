@@ -1,0 +1,15 @@
+.DS_Store
+build/
+.build/
+ship/out/
+*.xcodeproj
+xcuserdata/
+.env*
+node_modules/
+__pycache__/
+*.p8
+*.p12
+
+# The Supabase CLI leaves this behind when it runs outside server/.
+/supabase/
+

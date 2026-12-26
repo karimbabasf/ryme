@@ -1,0 +1,56 @@
+.lead { margin: 2px 0 16px; color: var(--dim); font-size: 1.0625rem; line-height: 1.4375rem; text-wrap: pretty; }
+.words-paper { margin: 14px 0 0; font-size: 0.9375rem; }
+
+.settings { display: flex; flex-direction: column; }
+.rows { padding: 8px 4px; background: var(--surface); }
+.row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 8px 12px; border-radius: 22px; }
+.row:not(:disabled):active { scale: 0.98; }
+.row-mark { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--white); }
+.row-words { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.row-note { color: var(--dim); font-size: 0.875rem; line-height: 1.25rem; font-weight: 400; }
+.row-note.wrong { color: var(--down); }
+.row-turn { color: var(--faint); }
+.row-side { color: var(--faint); font-size: 0.9375rem; }
+.maker { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin-top: auto; padding: 28px 0 8px; color: var(--faint); font-size: 0.875rem; }
+.maker .cubes { opacity: 0.6; }
+.maker .brand-name { color: var(--dim); }
+
+/* Two across, and one at a text size where a word would touch the number beside it. */
+.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(max(7.25rem, 40%), 1fr)); padding: 4px 6px; font-size: 1.0625rem; line-height: 1.5rem; font-weight: 500; }
+.words li { display: flex; align-items: center; min-height: 48px; }
+.word-place { flex: none; width: 1.875rem; color: var(--faint); font-size: 0.875rem; font-weight: 400; }
+.words-cover { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 296px; color: var(--dim); }
+
+.note-title { font-size: 1.875rem; line-height: 2.25rem; text-wrap: balance; }
+.good { width: 100%; margin-top: 22px; border-radius: var(--card); background: var(--white); transition: background-color var(--fade); }
+.good[data-open] { background: var(--surface); }
+.good-head { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 44px; color: var(--dim); font-size: 0.9375rem; line-height: 1.375rem; font-weight: 500; }
+.good[data-open] .good-head { color: var(--ink); }
+.good-lines { display: grid; gap: 12px; padding: 2px 18px 18px; color: var(--dim); font-size: 0.9375rem; line-height: 1.3125rem; text-align: left; text-wrap: pretty; }
+
+.ask { flex: 1; min-height: 0; overflow: hidden auto; display: flex; flex-direction: column; align-items: center; justify-content: safe center; padding: 24px var(--margin) var(--bottom-edge); text-align: center; }
+.ask-choices { display: grid; gap: 10px; width: 100%; margin-top: 28px; }
+.ask-choice { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 60px; border-radius: var(--control); background: var(--surface); font-size: 1.0625rem; line-height: 1.375rem; font-weight: 500; }
+.ask-choice[data-found] { background: var(--yellow); }
+
+/* The three questions are equally tall, so the buttons of each lie exactly where those of the last one were. */
+.leave .sheet-text { min-height: 4.125rem; }
+.leave[data-step="only"] .sheet-text { min-height: 0; }
+.leave .sheet-note { min-height: 0; margin: 10px 2px 0; }
+.leave .button { min-height: 56px; }
+
+.terms { display: grid; gap: 12px; background: var(--surface); color: var(--dim); font-size: 0.9375rem; line-height: 1.375rem; text-wrap: pretty; }
+
+.new-password { display: grid; gap: 10px; }
+.password-note { display: flex; align-items: center; gap: 6px; min-height: 1.5rem; margin: 8px 2px 0; color: var(--dim); font-size: 0.9375rem; line-height: 1.375rem; }
+.password-note.rise { color: var(--up); }
+.password-note.fall { color: var(--down); }
+
+/* A switch as on iPhone, with the words of what it does under its name. */
+.switch-card { display: flex; align-items: center; gap: 14px; margin-top: 12px; padding: 12px; border-radius: var(--card); background: var(--surface); cursor: pointer; }
+.switch-card .row-note { margin-top: 2px; text-wrap: pretty; }
+.switch { appearance: none; position: relative; flex: none; width: 52px; height: 32px; margin: 0; border-radius: 16px; background: #8e8e93; cursor: pointer; transition: background var(--fade); }
+.switch::after { content: ""; position: absolute; top: 2px; left: 2px; width: 28px; height: 28px; border-radius: 50%; background: var(--white); transition: translate 380ms cubic-bezier(0.2, 0.8, 0.2, 1); }
+.switch:checked { background: var(--ink); }
+.switch:checked::after { translate: 20px 0; }
+@media (prefers-reduced-motion: reduce) { .switch::after { transition: none; } }

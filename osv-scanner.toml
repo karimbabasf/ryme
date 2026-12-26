@@ -1,0 +1,21 @@
+# Known holes that can't bite here, each with its reason. A date ends every one, so somebody looks again.
+
+[[IgnoredVulns]]
+id = "GHSA-848j-6mx2-7j84"
+ignoreUntil = 2027-03-31
+reason = "elliptic, by way of @near-js/crypto: signs wrongly with secp256k1. Ryme signs with ed25519 only, and the package is not in the built wallet page."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-03-31
+reason = "minimatch, by way of @vercel/queue in the bot: escape() of a name somebody else chose. The queue's one topic is written in our code."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-03-31
+reason = "minimatch, by way of @vercel/queue in the bot: a pattern somebody else chose takes long. The queue's one topic is written in our code."
+
+[[IgnoredVulns]]
+id = "GHSA-mrhx-c7xc-m3w5"
+ignoreUntil = 2027-03-31
+reason = "zod, by way of @ton/ton and @vercel/queue: a huge list fills the memory. It is not in the built wallet page, only in the bot's functions."

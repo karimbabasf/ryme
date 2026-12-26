@@ -1,0 +1,120 @@
+name: Telegram app
+
+# Docs start nothing. The files outside telegram/ are the ones its tests and its build read.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "telegram/**"
+      - "server/supabase/functions/**"
+      - "server/tests/fixtures/**"
+      - "Ryme/Resources/NEAR/**"
+      - "Ryme/Resources/coins.json"
+      - "Ryme/Resources/common-passwords.txt"
+      - "RymeTests/Fixtures/**"
+      - "brand/bot/**"
+      - ".github/workflows/telegram.yml"
+      - "!telegram/docs/**"
+      - "!**/*.md"
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: telegram-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# Only main and pull requests: a run of the Telegram tests costs about 31 of the plan's minutes, so a branch alone starts none.
+jobs:
+  # A check that main asks for has to answer on every pull request, also on one that touches nothing here. So the look at the paths is in here.
+  changes:
+    name: What changed (Telegram)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      here: ${{ steps.look.outputs.here }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: look
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          here=true
+          if [ -n "$BASE" ]; then
+            git diff --name-only "$BASE...HEAD" > changed.txt
+            grep -E '^(telegram/|server/supabase/functions/|server/tests/fixtures/|Ryme/Resources/NEAR/|Ryme/Resources/coins\.json|Ryme/Resources/common-passwords\.txt|RymeTests/Fixtures/|brand/bot/|\.github/workflows/telegram\.yml)' changed.txt | grep -vE '^telegram/docs/|\.md$' > /dev/null || here=false
+          fi
+          echo "here=$here" >> "$GITHUB_OUTPUT"
+
+  bundle:
+    needs: changes
+    if: needs.changes.outputs.here == 'true'
+    name: Types and bundle
+    runs-on: ubuntu-24.04
+    # The browsers are in the image: fetching them took GitHub up to 20 minutes. Same version as playwright in package-lock.json.
+    container: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: telegram
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: telegram/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run check:bundle
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.here == 'true'
+    name: Tests, part ${{ matrix.part }} of 4
+    runs-on: ubuntu-24.04
+    # The browsers are in the image: fetching them took GitHub up to 20 minutes. Same version as playwright in package-lock.json.
+    container: mcr.microsoft.com/playwright:v1.66.0-noble@sha256:34fd38488e4367bb217f88795119f8f07eb2822ee8684d7f24d3430945319bbe
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    defaults:
+      run:
+        working-directory: telegram
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: telegram/package-lock.json
+      - run: npm ci
+      # GitHub's machine has two slow cores, and some tests wait a fixed moment. A real fault is red three times.
+      # One test is left out here and runs on a Mac only: its pretend clock moves on with every turn of the event loop, and while a slow
+      # machine does the real crypto it runs ten minutes ahead, so the quote expires.
+      - run: >-
+          npm test -- --shard=${{ matrix.part }}/4 --retry=2 --testTimeout=90000 --hookTimeout=120000
+          -t '^(?!.*is on Home as soon as it is written down)'
+
+  green:
+    name: Telegram is green
+    needs: [changes, bundle, test]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac

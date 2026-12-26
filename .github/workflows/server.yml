@@ -1,0 +1,74 @@
+name: Server
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "server/**"
+      - "RymeTests/Fixtures/**"
+      - ".github/workflows/server.yml"
+      - "!**/*.md"
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: server-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # A check that main asks for has to answer on every pull request, also on one that touches nothing here. So the look at the paths is in here.
+  changes:
+    name: What changed (server)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      here: ${{ steps.look.outputs.here }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - id: look
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          here=true
+          if [ -n "$BASE" ]; then
+            git diff --name-only "$BASE...HEAD" > changed.txt
+            grep -E '^(server/|RymeTests/Fixtures/|\.github/workflows/server\.yml)' changed.txt | grep -vE '^telegram/docs/|\.md$' > /dev/null || here=false
+          fi
+          echo "here=$here" >> "$GITHUB_OUTPUT"
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.here == 'true'
+    name: Types and unit tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: server
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.9.7
+      - run: deno task check
+      - run: deno task unit
+
+  green:
+    name: Server is green
+    needs: [changes, test]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in *" failure "*|*" cancelled "*) exit 1 ;; esac

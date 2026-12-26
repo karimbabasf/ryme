@@ -1,0 +1,52 @@
+/* The design is set in Geist, the iPhone app's own face. The word "Ryme" beside the cubes is an outline of Kripa. */
+@font-face {
+  font-family: Geist;
+  src: url("../font/geist.woff2") format("woff2");
+  font-weight: 400 600;
+  font-display: block;
+}
+
+/* Addresses: letters that can't be taken for each other. */
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../font/geist-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: block;
+}
+
+:root {
+  --white: #ffffff;
+  --surface: #f4f4f5;
+  --well: #e9e9ec;
+  --track: #dcdce1;
+  --yellow: #ffd93d;
+  --ink: #0b0b0c;
+  --dim: #5d5d61;
+  /* The design's lighter grey, one step darker: as drawn it reads 3.3 to 1 on white, and text needs 4.5. */
+  --faint: #6d6d72;
+  /* On what can't be pressed yet, and says what is missing: 5.2 to 1 on its grey. The iPhone app's. */
+  --off: #66666d;
+  /* Where a number will be. Large, and lighter than any that is there. */
+  --hint: #8a8a8f;
+  --up: #12804a;
+  /* His #d92d20, darker, as on iPhone: 4.5 to 1 also on grey. */
+  --down: #d0281c;
+  /* Under a finger that holds to log out. The iPhone app's. */
+  --warn: #fbd3cf;
+
+  --margin: 20px;
+  --card: 28px;
+  --control: 20px;
+  --inner: 16px;
+  --tile: 12px;
+
+  /* The motion in motion.ts, for what only fades or is pressed. */
+  --press: 150ms ease-out;
+  --fade: 180ms ease-out;
+
+  --top-edge: max(var(--tg-content-safe-area-inset-top, 0px) + var(--tg-safe-area-inset-top, 0px), 0px);
+  /* What lies under the page's end. Telegram for iPhone can say 0 with the home indicator on screen, so shell.ts sets the least it can be. */
+  --home-bar: 0px;
+  --under: max(var(--tg-safe-area-inset-bottom, 0px), env(safe-area-inset-bottom, 0px), var(--home-bar));
+  --bottom-edge: max(var(--under), 12px);
+}
